@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hecho Digital — El salto digital que tu negocio necesita</title>
+  <meta name="claude:search" content="Landing page de consultora tech 'Hecho Digital' para pymes y emprendedores. Estetica estudio de software moderno estilo Linear/Stripe: navbar flotante con blur, hero con grilla de puntos, bento grid de servicios, trabajos realizados con preview real de cada sitio en marco de ventana, formulario de contacto. Paleta azul sobre fondo claro.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eef2ff', 100:'#e0e7ff', 200:'#c7d2fe', 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 800:'#3730a3', 900:'#312e81' }
+          },
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(99,102,241,0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 55%, transparent 100%);
+    }
+    .fade-in { opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity:1; transform: translateY(0); }
+    .reveal { opacity:0; transform: translateY(26px); filter: blur(7px); transition: opacity .75s cubic-bezier(.16,1,.3,1) var(--d,0ms), transform .75s cubic-bezier(.16,1,.3,1) var(--d,0ms), filter .75s cubic-bezier(.16,1,.3,1) var(--d,0ms); will-change: opacity,transform,filter; }
+    .reveal.visible { opacity:1; transform:none; filter: blur(0); }
+    .step { position:relative; }
+    .step .badge { transform: scale(.3); opacity:0; transition: transform .6s cubic-bezier(.34,1.56,.64,1) var(--d,0ms), opacity .45s ease var(--d,0ms); }
+    .step.visible .badge { transform: scale(1); opacity:1; }
+    .step .body { opacity:0; transform: translateY(10px); transition: opacity .6s ease calc(var(--d,0ms) + 120ms), transform .6s ease calc(var(--d,0ms) + 120ms); }
+    .step.visible .body { opacity:1; transform:none; }
+    .step .line { transform: scaleX(0); transform-origin:left; transition: transform .7s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + 220ms); }
+    .step.visible .line { transform: scaleX(1); }
+    .bento { transition: box-shadow .3s ease, border-color .3s ease; }
+    .bento:hover { box-shadow: 0 12px 40px rgba(79,70,229,.12); border-color: rgba(99,102,241,.4); }
+    .bento .ico { transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .35s ease; }
+    .bento:hover .ico { transform: scale(1.1) rotate(-4deg); background:#e0e7ff; }
+    .grad-text { background: linear-gradient(100deg,#4338ca,#5b5ef0 40%,#8b93f9 50%,#5b5ef0 60%,#4338ca); background-size:230% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation: shine 8s ease-in-out infinite; }
+    @keyframes shine { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    [data-lucide] { stroke-width: 1.75; }
+    .input-field { transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+    .input-field:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 4px rgba(99,102,241,.12); background:#fff; }
+    html { scroll-behavior: smooth; }
+    #servicios,#proceso,#proyectos,#precios,#contacto { scroll-margin-top: 92px; }
+    .vista-grid { transition: opacity .22s ease; }
+    .jl { opacity:0; transition: opacity .01s linear; }
+    .jl.in { opacity:1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-600">
+
+  <!-- NAV -->
+  <nav class="fixed top-3 inset-x-0 z-50 px-4">
+    <div class="max-w-5xl mx-auto h-14 px-4 flex items-center justify-between rounded-2xl bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight">
+        <span class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white"><i data-lucide="zap" class="w-4 h-4"></i></span>
+        Hecho <span class="grad-text">Digital</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-500">
+        <a href="#servicios" class="hover:text-slate-900 transition-colors">Servicios</a>
+        <a href="#proceso" class="hover:text-slate-900 transition-colors">Cómo trabajamos</a>
+        <a href="#proyectos" class="hover:text-slate-900 transition-colors">Trabajos</a>
+        <a href="#precios" class="hover:text-slate-900 transition-colors">Precios</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#contacto" class="text-sm font-semibold px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition-colors shadow-sm shadow-brand-600/20">Hablemos</a>
+        <button id="menu-btn" aria-label="Abrir menú" onclick="toggleMenu()" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 transition-colors"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="menu-panel" class="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-lg overflow-hidden hidden">
+      <a href="#servicios" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Servicios</a>
+      <a href="#proceso" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Cómo trabajamos</a>
+      <a href="#proyectos" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Trabajos</a>
+      <a href="#precios" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Precios</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative overflow-hidden pt-40 pb-28 px-6">
+    <div class="absolute inset-0 dot-grid"></div>
+    <div class="relative max-w-3xl mx-auto text-center" data-hero>
+      <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-brand-600 mb-6" style="--d:60ms">Estudio de tecnología · La Plata</p>
+      <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.08] mb-6">
+        El <span class="grad-text">salto digital</span><br>que tu negocio necesita
+      </h1>
+      <p class="reveal text-lg text-slate-500 max-w-xl mx-auto mb-9 leading-relaxed" style="--d:290ms">
+        Sitios, apps y automatizaciones pensados para resolver eso que hoy tu negocio hace a mano.
+      </p>
+      <div class="reveal flex gap-3 justify-center flex-wrap" style="--d:400ms">
+        <a href="#proyectos" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors shadow-md shadow-brand-600/25 flex items-center gap-2">Lo que hacemos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="#contacto" class="px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold transition-colors shadow-sm">Escribinos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-xl mb-12 reveal">
+        <p class="text-brand-600 font-semibold text-sm mb-2">Servicios</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">¿Qué podemos hacer por tu negocio?</h2>
+        <p class="text-slate-500">Todo lo que necesitás para profesionalizar tu operación y sacarte trabajo repetitivo de encima.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4" data-stagger>
+
+        <!-- Card grande 1 -->
+        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600"><i data-lucide="globe" class="w-5 h-5"></i></div>
+          </div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2">Tu negocio en internet</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">Una web profesional con tu catálogo, tus horarios y un botón de WhatsApp. Para que cuando te busquen en Google te encuentren a vos y no a la competencia.</p>
+          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> sitio para estudio profesional, catálogo online, landing para captar consultas.</p>
+        </div>
+
+        <!-- Card chica 2 -->
+        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600 mb-4"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2">Apps que te ahorran laburo</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">Sistemas internos para ordenar lo que hoy manejás en planillas o en la cabeza. Turnos, pedidos, stock, clientes, cobros.</p>
+          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> reservas, panel de pedidos, control de stock.</p>
+        </div>
+
+        <!-- Card chica 3 -->
+        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600 mb-4"><i data-lucide="bot" class="w-5 h-5"></i></div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2">Respuestas automáticas</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">Un asistente que responde las preguntas típicas de tus clientes 24/7 por WhatsApp o tu web. Horarios, precios, disponibilidad, lo que sea.</p>
+          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> bot de FAQ, asistente de ventas, agendamiento.</p>
+        </div>
+
+        <!-- Card grande 4 -->
+        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+          </div>
+          <h3 class="text-slate-900 font-bold text-lg mb-2">Soporte y mantenimiento</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">No te dejamos tirado después de entregarte el proyecto. Actualizaciones, cambios, nuevas funciones. Estamos cuando necesites.</p>
+          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> mantenimiento mensual, mejoras evolutivas, soporte prioritario.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="py-24 px-6 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-xl mb-14 reveal">
+        <p class="text-brand-600 font-semibold text-sm mb-2">Cómo trabajamos</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Simple y sin vueltas</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="step" style="--d:0ms">
+          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100"></div>
+          <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">1</div>
+          <div class="body">
+            <h3 class="text-slate-900 font-bold mb-2">Nos contás qué necesitás</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Nos escribís, charlamos y entendemos bien tu negocio y qué es lo que te está faltando.</p>
+          </div>
+        </div>
+        <div class="step" style="--d:450ms">
+          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100"></div>
+          <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">2</div>
+          <div class="body">
+            <h3 class="text-slate-900 font-bold mb-2">Te armamos una propuesta</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Te pasamos qué haríamos, cuánto sale y en cuánto tiempo. Precio cerrado, sin sorpresas.</p>
+          </div>
+        </div>
+        <div class="step" style="--d:900ms">
+          <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">3</div>
+          <div class="body">
+            <h3 class="text-slate-900 font-bold mb-2">Lo desarrollamos a medida</h3>
+            <p class="text-sm text-slate-500 leading-relaxed">Lo construimos, lo probamos y te enseñamos a usarlo para que lo manejes vos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-xl mb-12 reveal">
+        <p class="text-brand-600 font-semibold text-sm mb-2">Trabajos</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Trabajos realizados</h2>
+        <p class="text-slate-500">Proyectos reales que diseñamos, desarrollamos y están funcionando hoy.</p>
+      </div>
+
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button id="btn-pc" onclick="setVista('pc')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i>Computadora</button>
+          <button id="btn-mobile" onclick="setVista('mobile')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i>Celular</button>
+        </div>
+      </div>
+
+      <h3 class="text-sm font-semibold text-slate-900 mb-4">Sitios web</h3>
+      <div class="vista-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="proyectos-grid"></div>
+      <h3 class="text-sm font-semibold text-slate-900 mb-4">Sistemas y aplicaciones</h3>
+      <div class="vista-grid grid md:grid-cols-2 gap-6" id="sistemas-grid"></div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="precios" class="py-24 px-6 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-xl mb-12 reveal">
+        <p class="text-brand-600 font-semibold text-sm mb-2">Precios</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Transparentes desde el primer día</h2>
+        <p class="text-slate-500">Precios orientativos en dólares, sin impuestos. Cada proyecto se cotiza a medida, pero así arrancamos la charla.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5" data-stagger>
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 reveal">
+          <p class="text-sm text-slate-400 font-medium mb-1">Web informativa</p>
+          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 300</p>
+          <p class="text-xs text-slate-400 mb-5">pago único</p>
+          <ul class="text-sm text-slate-500 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Diseño a medida de tu negocio</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Se ve bien en el celular y en la compu</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Botón de WhatsApp y formulario de contacto</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> La publicamos y queda lista para que te encuentren</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border-2 border-brand-300 bg-white p-6 reveal relative shadow-lg shadow-brand-600/10">
+          <div class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-brand-600 text-white text-xs font-semibold">Popular</div>
+          <p class="text-sm text-slate-400 font-medium mb-1">Web que actualizás vos</p>
+          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 500</p>
+          <p class="text-xs text-slate-400 mb-5">pago único</p>
+          <ul class="text-sm text-slate-500 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Todo lo de la web informativa</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Un panel para cambiar textos, fotos y precios</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> La manejás sin depender de nadie</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Te enseñamos a usarla</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 reveal">
+          <p class="text-sm text-slate-400 font-medium mb-1">Apps y sistemas a medida</p>
+          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 1.000</p>
+          <p class="text-xs text-slate-400 mb-5">desde · según el proyecto</p>
+          <ul class="text-sm text-slate-500 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Hecha para cómo trabaja tu negocio</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Automatiza el trabajo repetitivo</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Se conecta con lo que ya usás</li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Presupuesto cerrado antes de arrancar</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-400 mt-6"><span class="font-semibold text-slate-500">Extras que se pueden sumar aparte:</span> dominio propio y mails con tu nombre · mantenimiento mensual · cobros por internet. Lo vemos según lo que necesites.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-brand-600 font-semibold text-sm mb-2">Contacto</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">¿Tenés un proyecto en mente?</h2>
+        <p class="text-slate-500 mb-8 leading-relaxed">Contanos qué necesitás y te armamos una propuesta concreta. Sin compromiso, sin letra chica.</p>
+        <div class="space-y-3">
+          <a href="https://wa.me/5492215550000" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-600 hover:text-brand-700 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+            <span class="font-medium">WhatsApp</span>
+          </a>
+          <a href="mailto:contacto@hechodigital.com" class="flex items-center gap-3 text-slate-600 hover:text-brand-700 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="mail" class="w-5 h-5"></i></span>
+            <span class="font-medium">contacto@hechodigital.com</span>
+          </a>
+          <div class="flex items-center gap-3 text-slate-600">
+            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+            <span class="font-medium">La Plata, Buenos Aires</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm" onsubmit="return enviar(event)">
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1.5">Nombre</label>
+            <input id="f-nombre" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Tu nombre">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-600 mb-1.5">Negocio</label>
+            <input id="f-negocio" type="text" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Nombre del negocio">
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-slate-600 mb-1.5">Email o WhatsApp</label>
+          <input id="f-contacto" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Cómo te contactamos">
+        </div>
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-slate-600 mb-1.5">Contanos qué necesitás</label>
+          <textarea id="f-mensaje" rows="4" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm resize-none" placeholder="Una web, una app, automatizar algo..."></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors shadow-md shadow-brand-600/25 flex items-center justify-center gap-2">
+          Enviar consulta <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+        <p class="text-[11px] text-slate-400 text-center mt-3">Te respondemos dentro de las 24 hs hábiles.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 px-6 border-t border-slate-200/70">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-center md:text-left">
+        <p class="flex items-center gap-2 justify-center md:justify-start font-extrabold text-slate-900">
+          <span class="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><i data-lucide="zap" class="w-3.5 h-3.5"></i></span>
+          Hecho <span class="grad-text">Digital</span>
+        </p>
+        <p class="text-xs text-slate-400 mt-1">Soluciones tecnológicas para negocios que quieren crecer · La Plata</p>
+      </div>
+      <div class="flex gap-6 text-sm text-slate-400">
+        <a href="#servicios" class="hover:text-slate-900 transition-colors">Servicios</a>
+        <a href="#proyectos" class="hover:text-slate-900 transition-colors">Trabajos</a>
+        <a href="#precios" class="hover:text-slate-900 transition-colors">Precios</a>
+        <a href="#contacto" class="hover:text-slate-900 transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const proyectos = [
+      { nombre:'Cumbre RRHH', rubro:'Recursos Humanos', desc:'Web institucional para una consultora de RRHH, con formulario de contacto para captar potenciales clientes.', url:'https://estudio-cumbre-rrhh.netlify.app/', dominio:'estudio-cumbre-rrhh', img:'img/cumbre.jpg', imgMobile:'img/cumbre-m.jpg', tags:['Web','Formulario'] },
+      { nombre:'Graduados FACEI', rubro:'Educación', desc:'Portal para un centro de graduados universitario con estadísticas en vivo, perfiles y testimonios.', url:'https://centro-graduados-facei.netlify.app/', dominio:'centro-graduados-facei', img:'img/facei.jpg', imgMobile:'img/facei-m.jpg', tags:['Portal','Estadísticas'] },
+      { nombre:'Xtra-Klin', rubro:'Limpieza', desc:'Sitio institucional para una empresa de soluciones de limpieza, con sus líneas de producto y contacto comercial.', url:'https://xtra-klin.netlify.app/', dominio:'xtra-klin', img:'img/xtraklin.jpg', imgMobile:'img/xtraklin-m.jpg', tags:['Web','Institucional'] },
+      { nombre:'Sistema de gastos', rubro:'Finanzas · IA', desc:'Registra y ordena gastos por mes: escribís una frase y la inteligencia artificial la categoriza.', dominio:'sistema de gastos', img:'img/gastos.jpg', imgMobile:'img/gastos-m.jpg', tags:['App','IA','Registro mensual'], sistema:true },
+      { nombre:'Prode Pincha', rubro:'Deportes', desc:'Sistema de pronósticos con usuarios, tabla de posiciones y panel para administrar las fechas.', dominio:'prode pincha', img:'img/prode.jpg', imgMobile:'img/prode-m.jpg', tags:['App','Login','Ranking'], sistema:true },
+    ];
+
+    let vista = window.innerWidth < 768 ? 'mobile' : 'pc';
+    proyectos.forEach(p=>[p.img,p.imgMobile].forEach(u=>{ if(u){ const im=new Image(); im.src=u; } }));
+
+    const visorPC = p => `
+        <div class="flex items-center gap-1.5 px-4 h-9 border-b border-slate-100 bg-slate-50/80">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-400/60"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/60"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/60"></span>
+          <span class="ml-2 text-[10px] text-slate-400 truncate">${p.dominio}</span>
+        </div>
+        <div class="aspect-[16/9] overflow-hidden bg-slate-100">
+          <img src="${p.img}" alt="Vista previa de ${p.nombre}" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300">
+        </div>`;
+
+    const visorMobile = p => `
+        <div class="flex justify-center py-6 bg-gradient-to-b from-slate-50 to-slate-100 border-b border-slate-100">
+          <div class="w-[150px] rounded-[1.5rem] border-[5px] border-slate-800 bg-slate-800 shadow-lg overflow-hidden">
+            ${p.imgMobile
+              ? `<img src="${p.imgMobile}" alt="Vista previa en celular de ${p.nombre}" class="w-full block">`
+              : `<div class="w-full bg-slate-100 flex items-center justify-center text-slate-400 text-[11px] text-center px-3 py-20 leading-snug">Captura del celular en camino</div>`}
+          </div>
+        </div>`;
+
+    const tarjeta = p => {
+      const url = p.url;
+      return `
+      <${url ? `a href="${url}" target="_blank" rel="noopener"` : 'div'} class="bento group block rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+        ${vista === 'mobile' ? visorMobile(p) : visorPC(p)}
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">${p.rubro}</span>
+          </div>
+          <h3 class="text-slate-900 font-bold text-base mb-2 group-hover:text-brand-600 transition-colors">${p.nombre}</h3>
+          <p class="text-sm text-slate-500 leading-relaxed mb-4">${p.desc}</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.tags.map(t => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+          ${url
+            ? `<span class="text-[11px] text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> En producción</span>
+               <span class="text-[11px] text-brand-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Ver sitio <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>`
+            : `<span class="text-[11px] text-slate-400">Proyecto propio</span>`}
+        </div>
+      </${url ? 'a' : 'div'}>`;
+    };
+
+    function render(){
+      document.getElementById('proyectos-grid').innerHTML = proyectos.filter(p=>!p.sistema).map(tarjeta).join('');
+      document.getElementById('sistemas-grid').innerHTML = proyectos.filter(p=>p.sistema).map(tarjeta).join('');
+      const base = 'vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 ';
+      document.getElementById('btn-pc').className = base + (vista==='pc' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500');
+      document.getElementById('btn-mobile').className = base + (vista==='mobile' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500');
+      lucide.createIcons();
+    }
+    function setVista(v){
+      if(v===vista) return;
+      vista = v;
+      const grids=[document.getElementById('proyectos-grid'),document.getElementById('sistemas-grid')];
+      grids.forEach(g=>g.style.opacity='0');
+      setTimeout(()=>{ render(); grids.forEach(g=>g.style.opacity='1'); }, 180);
+    }
+    render();
+
+    function toggleMenu(){ document.getElementById('menu-panel').classList.toggle('hidden'); }
+    function closeMenu(){ document.getElementById('menu-panel').classList.add('hidden'); }
+    function enviar(e){
+      e.preventDefault();
+      const nombre = document.getElementById('f-nombre').value;
+      const negocio = document.getElementById('f-negocio').value;
+      const contacto = document.getElementById('f-contacto').value;
+      const mensaje = document.getElementById('f-mensaje').value;
+      const cuerpo = `Nombre: ${nombre}%0D%0ANegocio: ${negocio}%0D%0AContacto: ${contacto}%0D%0A%0D%0A${mensaje}`;
+      window.location.href = `mailto:contacto@hechodigital.com?subject=Consulta de ${encodeURIComponent(nombre)}&body=${cuerpo}`;
+      return false;
+    }
+
+    lucide.createIcons();
+    (function(){
+      const h=document.getElementById('hero-title'); if(!h) return;
+      const frag=document.createDocumentFragment(); let i=0;
+      const wrap=(txt,target)=>{ for(const ch of txt){ const sp=document.createElement('span'); sp.className='jl'; sp.textContent=ch; sp.style.transitionDelay=(i*50)+'ms'; i++; target.appendChild(sp);} };
+      [...h.childNodes].forEach(node=>{
+        if(node.nodeType===3){
+          let t=node.textContent.replace(/\s+/g,' ');
+          const prev=node.previousSibling, next=node.nextSibling;
+          if(!prev || prev.tagName==='BR') t=t.trimStart();
+          if(!next || next.tagName==='BR') t=t.trimEnd();
+          wrap(t, frag);
+        }
+        else if(node.tagName==='BR'){ frag.appendChild(node.cloneNode()); }
+        else if(node.tagName==='SPAN'){ const s=node.cloneNode(false); s.textContent=''; wrap(node.textContent.replace(/\s+/g,' '), s); frag.appendChild(s); }
+        else { frag.appendChild(node.cloneNode(true)); }
+      });
+      h.innerHTML=''; h.appendChild(frag);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ h.querySelectorAll('.jl').forEach(el=>el.classList.add('in')); }));
+    })();
+    document.querySelectorAll('[data-stagger]').forEach(g=>{
+      [...g.children].forEach((c,i)=>{ if(c.classList.contains('reveal')) c.style.setProperty('--d',(i*90)+'ms'); });
+    });
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target);} });
+    },{threshold:0.15});
+    document.querySelectorAll('.reveal, .step, .fade-in').forEach(el=>obs.observe(el));
+    requestAnimationFrame(()=>{ document.querySelectorAll('[data-hero] .reveal').forEach(el=>el.classList.add('visible')); });
+  </script>
+</body>
+</html>
