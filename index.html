@@ -3,34 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hecho Digital — El salto digital que tu negocio necesita</title>
-  <meta name="claude:search" content="Landing page de consultora tech 'Hecho Digital' para pymes y emprendedores. Estetica estudio de software moderno estilo Linear/Stripe: navbar flotante con blur, hero con grilla de puntos, bento grid de servicios, trabajos realizados con preview real de cada sitio en marco de ventana, formulario de contacto. Paleta azul sobre fondo claro.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRvc2J5dGUiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjMjM0MGM3Ii8+PHBhdGggZmlsbD0iI2RjZTM1YiIgZD0iTTIwIDEzLjUyQzIwIDEwLjQ3IDIyLjQ3IDggMjUuNTIgOEwzOC40OCA4QzQxLjUzIDggNDQgMTAuNDcgNDQgMTMuNTJMNDQgMTQuNDhDNDQgMTcuNTMgNDEuNTMgMjAgMzguNDggMjBMMzQuNjQgMjBDMzMuMTggMjAgMzIgMjEuMTggMzIgMjIuNjRMMzIgMjUuODhDMzIgMjguOTMgMjkuNTMgMzEuNCAyNi40OCAzMS40TDI1LjUyIDMxLjRDMjIuNDcgMzEuNCAyMCAyOC45MyAyMCAyNS44OHoiLz48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMjAgMzguMTJDMjAgMzUuMDcgMjIuNDcgMzIuNiAyNS41MiAzMi42TDM4LjQ4IDMyLjZDNDEuNTMgMzIuNiA0NCAzNS4wNyA0NCAzOC4xMkw0NCA1MC40OEM0NCA1My41MyA0MS41MyA1NiAzOC40OCA1NkwzNy41MiA1NkMzNC40NyA1NiAzMiA1My41MyAzMiA1MC40OEwzMiA0Ni42NEMzMiA0NS4xOCAzMC44MiA0NCAyOS4zNiA0NEwyNS41MiA0NEMyMi40NyA0NCAyMCA0MS41MyAyMCAzOC40OHoiLz48L3N2Zz4=">
+  <title>Dosbyte — Consultora Tech</title>
+  <meta name="claude:search" content="Landing page de consultora tech 'Dosbyte' para pymes y emprendedores. Estetica estudio de software moderno estilo Linear/Stripe con modo claro/oscuro y bilingue ES/EN: navbar flotante con blur, hero con grilla de puntos, bento grid de servicios, trabajos realizados con preview real de cada sitio, formulario de contacto. Paleta azul.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            brand: { 50:'#eef2ff', 100:'#e0e7ff', 200:'#c7d2fe', 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 800:'#3730a3', 900:'#312e81' }
+            brand:{50:'#eef2fe',100:'#dde4fb',200:'#c0ccf7',300:'#8fa3f5',400:'#5b74e0',500:'#3a57d6',600:'#2340c7',700:'#182d94',800:'#142473',900:'#0f1c57'}
           },
-          fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+          fontFamily: { sans: ['Onest','system-ui','sans-serif'] }
         }
       }
     }
   </script>
+  <script>
+    // Tema inicial (antes de pintar, para evitar flash)
+    try {
+      const t = localStorage.getItem('hd-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch(e) {}
+  </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-    body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Onest', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    /* Fade al cambiar de tema */
+    html.theming *, html.theming *::before, html.theming *::after {
+      transition: background-color .45s ease, border-color .45s ease, color .45s ease, fill .45s ease !important;
+    }
     .dot-grid {
-      background-image: radial-gradient(circle, rgba(99,102,241,0.18) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(35,64,199,0.18) 1px, transparent 1px);
       background-size: 22px 22px;
       -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 55%, transparent 100%);
       mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 55%, transparent 100%);
     }
-    .fade-in { opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-    .fade-in.visible { opacity:1; transform: translateY(0); }
+    .dark .dot-grid { background-image: radial-gradient(circle, rgba(143,163,245,0.22) 1px, transparent 1px); }
     .reveal { opacity:0; transform: translateY(26px); filter: blur(7px); transition: opacity .75s cubic-bezier(.16,1,.3,1) var(--d,0ms), transform .75s cubic-bezier(.16,1,.3,1) var(--d,0ms), filter .75s cubic-bezier(.16,1,.3,1) var(--d,0ms); will-change: opacity,transform,filter; }
     .reveal.visible { opacity:1; transform:none; filter: blur(0); }
     .step { position:relative; }
@@ -41,63 +55,210 @@
     .step .line { transform: scaleX(0); transform-origin:left; transition: transform .7s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + 220ms); }
     .step.visible .line { transform: scaleX(1); }
     .bento { transition: box-shadow .3s ease, border-color .3s ease; }
-    .bento:hover { box-shadow: 0 12px 40px rgba(79,70,229,.12); border-color: rgba(99,102,241,.4); }
+    .bento:hover { box-shadow: 0 12px 40px rgba(35,64,199,.12); border-color: rgba(35,64,199,.4); }
+    .dark .bento:hover { box-shadow: 0 12px 40px rgba(0,0,0,.4); border-color: rgba(143,163,245,.4); }
     .bento .ico { transition: transform .35s cubic-bezier(.34,1.56,.64,1), background-color .35s ease; }
-    .bento:hover .ico { transform: scale(1.1) rotate(-4deg); background:#e0e7ff; }
-    .grad-text { background: linear-gradient(100deg,#4338ca,#5b5ef0 40%,#8b93f9 50%,#5b5ef0 60%,#4338ca); background-size:230% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation: shine 8s ease-in-out infinite; }
+    .bento:hover .ico { background:#dde4fb; }
+    .anim-spin, .anim-pulse, .anim-wiggle { transform-box: fill-box; transform-origin: center; }
+    .bento:hover .anim-spin { animation: ic-spin 2.6s linear infinite; }
+    .bento:hover .anim-pulse { animation: ic-pulse 1s ease-in-out infinite; }
+    .bento:hover .anim-wiggle { animation: ic-wiggle .7s ease-in-out infinite; }
+    @keyframes ic-spin { to { transform: rotate(360deg) } }
+    @keyframes ic-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+    @keyframes ic-wiggle { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(-14deg)} 75%{transform:rotate(14deg)} }
+    .dark .bento:hover .ico { background:rgba(35,64,199,.25); }
+    .grad-text { background: linear-gradient(100deg,#182d94,#2340c7 40%,#5b74e0 50%,#2340c7 60%,#182d94); background-size:230% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation: shine 8s ease-in-out infinite; }
+    .dark .grad-text { background: linear-gradient(100deg,#8fa3f5,#c0ccf7 40%,#dde4fb 50%,#c0ccf7 60%,#8fa3f5); background-size:230% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
     @keyframes shine { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
     [data-lucide] { stroke-width: 1.75; }
     .input-field { transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
-    .input-field:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 4px rgba(99,102,241,.12); background:#fff; }
+    .input-field:focus { outline:none; border-color:#2340c7; box-shadow:0 0 0 4px rgba(35,64,199,.12); background:#fff; }
+    .dark .input-field:focus { background:#0f172a; }
     html { scroll-behavior: smooth; }
-    #servicios,#proceso,#proyectos,#precios,#contacto { scroll-margin-top: 92px; }
+    #servicios,#proceso,#proyectos,#precios,#quenecesitas,#contacto { scroll-margin-top: 92px; }
     .vista-grid { transition: opacity .22s ease; }
     .jl { opacity:0; transition: opacity .01s linear; }
     .jl.in { opacity:1; }
-  </style>
+  
+/* ===== Portada (pieza) + tarjeta precios lima ===== */
+:root{
+  --papel:#f5f7fb;
+  --blanco:#ffffff;
+  --tinta:#131b3a;
+  --tinta-suave:#4a5478;
+  --birome:#2340c7;
+  --birome-hondo:#182d94;
+  --birome-claro:#dde4fb;
+  --birome-trama:#8fa3f5;
+  --tilo:#dce35b;
+  --renglon:#cbd3e6;
+  --borde:#7280a8;
+  --error:#b3261e;
+  --listo:#17694a;
+  --byte-medio:4px;
+  --byte-1:8px;
+  --byte-2:16px;
+  --byte-3:24px;
+  --byte-4:32px;
+  --byte-6:48px;
+  --byte-8:64px;
+  --byte-16:128px;
+  --esquina-bloque:28px;
+  --esquina-media:16px;
+  --esquina-control:999px;
+  --font-titulo:Onest, "Segoe UI", system-ui, sans-serif;
+  --font-texto:Onest, "Segoe UI", system-ui, sans-serif;
+}
+/* La muesca: al bloque le falta una celda, como a cada pieza del logo. Es un recorte real: sirve sobre cualquier fondo */
+.db-muesca{border-radius:var(--esquina-bloque);--m:76px;--r:28px;-webkit-mask:linear-gradient(#000 0 0) left top 0/calc(100% - var(--m) - var(--r) + 1px) 100%,
+linear-gradient(#000 0 0) right var(--m) top 0/calc(var(--r) + 1px) calc(100% - var(--r) + 1px),
+radial-gradient(circle at 0 0,#000 calc(var(--r) - .5px),#0000 var(--r)) right var(--m) bottom 0/var(--r) var(--r),
+linear-gradient(#000 0 0) right 0 top 0/calc(var(--m) + 1px) calc(100% - var(--m) - var(--r) + 1px),
+linear-gradient(#000 0 0) right var(--r) bottom var(--m)/calc(var(--m) - var(--r) + 1px) calc(var(--r) + 1px),
+radial-gradient(circle at 0 0,#000 calc(var(--r) - .5px),#0000 var(--r)) right 0 bottom var(--m)/var(--r) var(--r),
+radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .5px),#000 var(--r)) right calc(var(--m) - var(--r)) bottom calc(var(--m) - var(--r))/calc(var(--r) + 1px) calc(var(--r) + 1px);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.db-muesca--arriba{-webkit-mask:linear-gradient(#000 0 0) left bottom 0/calc(100% - var(--m) - var(--r) + 1px) 100%,
+linear-gradient(#000 0 0) right var(--m) bottom 0/calc(var(--r) + 1px) calc(100% - var(--r) + 1px),
+radial-gradient(circle at 0 100%,#000 calc(var(--r) - .5px),#0000 var(--r)) right var(--m) top 0/var(--r) var(--r),
+linear-gradient(#000 0 0) right 0 bottom 0/calc(var(--m) + 1px) calc(100% - var(--m) - var(--r) + 1px),
+linear-gradient(#000 0 0) right var(--r) top var(--m)/calc(var(--m) - var(--r) + 1px) calc(var(--r) + 1px),
+radial-gradient(circle at 0 100%,#000 calc(var(--r) - .5px),#0000 var(--r)) right 0 top var(--m)/var(--r) var(--r),
+radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),#000 var(--r)) right calc(var(--m) - var(--r)) top calc(var(--m) - var(--r))/calc(var(--r) + 1px) calc(var(--r) + 1px);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.db-lleno{background:var(--birome);color:var(--blanco)}
+.db-portada__bloque{border-radius:var(--esquina-bloque);padding:48px;display:grid;align-items:center;min-height:520px}
+/* Rediseño: portada con demo en vivo */
+.hx-escenario{position:relative}
+.hx-bloque{position:relative;padding:0;min-height:0}
+.hx-contacto::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--birome-trama) 2px,transparent 2.6px) 0 0/32px 32px;opacity:.5;-webkit-mask:linear-gradient(200deg,#000 10%,transparent 65%);mask:linear-gradient(200deg,#000 10%,transparent 65%);pointer-events:none}
+.hx-bloque>*,.hx-contacto>*{position:relative}
+.hx-web{position:relative;padding-bottom:236px}
+.hx-browser{background:var(--blanco);color:var(--tinta);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px -10px rgba(2,6,23,.3),0 0 0 1px rgba(2,6,23,.06)}
+.hx-browser__barra{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid var(--renglon)}
+.hx-browser__barra i{width:9px;height:9px;border-radius:50%;background:var(--renglon)}
+.hx-browser__barra span{margin-left:10px;flex:1;max-width:240px;padding:4px 12px;border-radius:999px;background:var(--papel);font-size:13px;color:var(--tinta-suave)}
+.hx-sitio{position:relative;display:grid;gap:10px;padding:14px;min-height:286px;align-content:start;background:var(--papel) radial-gradient(circle,var(--renglon) 1.6px,transparent 2px) 0 0/18px 18px;font-size:13px}
+.hx-sitio__menu{display:flex;align-items:center;gap:14px;padding:8px 12px;border-radius:12px;background:var(--blanco);color:var(--tinta-suave)}
+.hx-sitio__menu b{display:flex;align-items:center;gap:7px;margin-right:auto;color:var(--tinta);font-weight:650}
+.hx-marca{width:14px;height:14px;border-radius:5px;background:var(--tilo);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.hx-sitio__hero{display:grid;gap:12px;justify-items:start;padding:20px 18px;border-radius:14px;background:var(--birome-hondo);color:var(--blanco)}
+.hx-sitio__hero strong{font:700 24px/1.05 var(--font-titulo);letter-spacing:-.035em}
+.hx-btn{padding:6px 14px;border-radius:999px;background:var(--tilo);color:var(--tinta);font-weight:600}
+.hx-sitio__productos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hx-sitio__productos li{display:grid;gap:6px;padding:6px 6px 10px;border-radius:12px;background:var(--blanco)}
+.hx-foto{aspect-ratio:4/3;border-radius:8px;background:var(--birome-claro) radial-gradient(circle,var(--birome-trama) 1.6px,transparent 2px) 0 0/12px 12px}
+.hx-sitio__productos em{height:8px;width:70%;border-radius:4px;background:var(--renglon);margin-left:4px}
+.hx-sitio__productos small{margin-left:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.hx-wsp{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--birome);color:var(--blanco)}
+.hx-lista{position:absolute;left:0;bottom:0;width:80%;padding:0 0 16px;border-radius:18px;background:var(--tinta);color:var(--blanco)}
+.hx-lista__tab{display:inline-block;padding:7px 16px;border-radius:18px 0 14px 0;background:#26305a;font-size:13px;font-weight:600}
+.hx-lista ul{display:grid;gap:2px;padding:10px 16px 4px}
+.hx-lista li{display:flex;align-items:center;gap:12px;padding:6px 0}
+.hx-lista b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.hx-lista small{display:block;font-size:13px;color:var(--birome-trama);line-height:1.3}
+.hx-caja{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--tilo);color:var(--tinta);transition:background .25s,box-shadow .25s}
+.hx-caja svg{transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hx-lista .hx-publicar{margin:6px 16px 0;padding-top:12px;border-top:1px solid #26305a;color:var(--tilo);font-size:14px;font-weight:600;transition:opacity .3s}
+.hx-celda{position:absolute;right:0;bottom:0;width:64px;height:64px;border-radius:22px;background:var(--tilo);color:var(--tinta);display:grid;place-items:center;transition:transform .55s cubic-bezier(.3,1.55,.5,1),opacity .25s}
+.db .hx-repetir{position:absolute;right:92px;bottom:20px;min-height:44px;padding:0 18px;border:1.5px solid var(--birome-trama);border-radius:999px;background:none;color:var(--blanco);font:600 15px/1 var(--font-texto);cursor:pointer}
+.db .hx-repetir:hover{border-color:var(--blanco)}
+.db .hx-repetir:focus-visible{outline-color:var(--tilo)}
+.db .hx-garantias{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;font-weight:550;color:var(--tinta-suave)}
+.hx-garantias li{display:flex;align-items:center;gap:10px}
+.hx-garantias li::before{content:"";width:14px;height:14px;border-radius:5px;background:var(--tilo);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+/* Glifos de 16 bits en servicios */
+.hx-glifo{display:block;width:48px;height:48px;color:var(--birome);margin-bottom:8px}
+.db-lleno .hx-glifo{color:var(--tilo)}
+.hx-glifo svg{display:block;width:100%;height:100%}
+.db .hx-sello{position:absolute;top:28px;left:32px;padding:6px 14px;border-radius:999px;background:var(--tinta);color:var(--tilo);font-size:14px;font-weight:600}
+/* Contacto */
+.hx-contacto{position:relative;overflow:hidden;background:var(--birome);color:var(--blanco);border-radius:var(--esquina-bloque);padding:64px 56px}
+.hx-contacto::before{-webkit-mask:linear-gradient(20deg,#000 5%,transparent 55%);mask:linear-gradient(20deg,#000 5%,transparent 55%)}
+.hx-contacto .db-dos{align-items:center}
+.db .hx-contacto__texto a{color:var(--blanco)}
+.db .hx-contacto__texto :focus-visible{outline-color:var(--tilo)}
+.hx-form{background:var(--blanco);color:var(--tinta);border-radius:24px;padding:32px}
+.plan-lima .border-t{border-color:rgba(19,27,58,.15)}
+@media (prefers-reduced-motion:no-preference){
+.db .hx-sitio__menu,.db .hx-sitio__hero,.db .hx-sitio__productos,.db .hx-wsp,.db .hx-lista li,.db .hx-publicar{animation:hxrise .55s both}
+.db .hx-sitio__menu{animation-delay:.12s}
+.db .hx-sitio__hero{animation-delay:.34s}
+.db .hx-sitio__productos{animation-delay:.56s}
+.db .hx-wsp{animation-delay:.78s}
+.db .hx-lista li:nth-child(1){animation-delay:1.05s}
+.db .hx-lista li:nth-child(2){animation-delay:1.28s}
+.db .hx-lista li:nth-child(3){animation-delay:1.51s}
+.db .hx-publicar{animation-delay:1.78s}
+.db .hx-celda{animation:hxcell .5s both 2.05s}
+}
+@keyframes hxrise{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes hxcell{from{opacity:0;transform:translateY(-34px) scale(.45)}to{opacity:1;transform:none}}
+@media (max-width:640px){.hx-web{padding-bottom:208px}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-600">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300">
 
   <!-- NAV -->
   <nav class="fixed top-3 inset-x-0 z-50 px-4">
-    <div class="max-w-5xl mx-auto h-14 px-4 flex items-center justify-between rounded-2xl bg-white/70 backdrop-blur-md border border-slate-200/80 shadow-sm">
-      <a href="#" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight">
-        <span class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white"><i data-lucide="zap" class="w-4 h-4"></i></span>
-        Hecho <span class="grad-text">Digital</span>
+    <div class="max-w-5xl mx-auto h-14 px-4 flex items-center justify-between rounded-2xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MTUuNjA4IDEwMCIgd2lkdGg9IjQxNS42MDgiIGhlaWdodD0iMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRvc2J5dGUiPjxwYXRoIGZpbGw9IiMyMzQwYzciIGQ9Ik0wIDEzLjEyQzAgNy41MyA0LjUzIDMgMTAuMTIgM0wzMy44OCAzQzM5LjQ3IDMgNDQgNy41MyA0NCAxMy4xMkw0NCAxNC44OEM0NCAyMC40NyAzOS40NyAyNSAzMy44OCAyNUwyNi44NCAyNUMyNC4xNyAyNSAyMiAyNy4xNyAyMiAyOS44NEwyMiAzNS43OEMyMiA0MS4zNyAxNy40NyA0NS45IDExLjg4IDQ1LjlMMTAuMTIgNDUuOUM0LjUzIDQ1LjkgMCA0MS4zNyAwIDM1Ljc4eiIvPjxwYXRoIGZpbGw9IiMxMzFiM2EiIGQ9Ik0wIDU4LjIyQzAgNTIuNjMgNC41MyA0OC4xIDEwLjEyIDQ4LjFMMzMuODggNDguMUMzOS40NyA0OC4xIDQ0IDUyLjYzIDQ0IDU4LjIyTDQ0IDgwLjg4QzQ0IDg2LjQ3IDM5LjQ3IDkxIDMzLjg4IDkxTDMyLjEyIDkxQzI2LjUzIDkxIDIyIDg2LjQ3IDIyIDgwLjg4TDIyIDczLjg0QzIyIDcxLjE3IDE5LjgzIDY5IDE3LjE2IDY5TDEwLjEyIDY5QzQuNTMgNjkgMCA2NC40NyAwIDU4Ljg4eiIvPjxwYXRoIGZpbGw9IiMxMzFiM2EiIGQ9Ik04Ni4xMSA3Mi42OVE3OC40MSA3Mi42OSA3My4zNyA2OS4xN1E2OC4zMyA2NS42NCA2NS44NSA1OS43NVE2My4zNiA1My44NiA2My4zNiA0Ni42OFE2My4zNiAzOS4wOSA2Ni4wNSAzMy4xOVE2OC43NCAyNy4yOCA3NC4wMiAyMy45MVE3OS4zIDIwLjU0IDg3LjEzIDIwLjU0UTg5Ljg4IDIwLjU0IDkyLjUgMjEuMTVROTUuMTIgMjEuNzUgOTcuNCAyMi45NVE5OS42OSAyNC4xNSAxMDEuMjYgMjYuMDdWNC4wN0gxMTQuNzJWNzJIMTAxLjY0TDEwMS40OSA2Ni4zMlE5OS43MSA2OC41MSA5Ny4zIDY5LjkxUTk0Ljg5IDcxLjMxIDkyLjA2IDcyUTg5LjI0IDcyLjY5IDg2LjExIDcyLjY5Wk04OC44MiA2MC41NFE5My4xNiA2MC41NCA5NS44OSA1OC41NVE5OC42MyA1Ni41NiA5OS45NiA1My4zN1ExMDEuMyA1MC4xNyAxMDEuMyA0Ni41OFExMDEuMyA0Mi44NSA5OS45OCAzOS43M1E5OC42NyAzNi42MSA5NS45MyAzNC43UTkzLjIgMzIuNzkgODguODQgMzIuNzlRODQuMzUgMzIuNzkgODEuNyAzNC44M1E3OS4wNSAzNi44NiA3Ny45IDQwLjFRNzYuNzYgNDMuMzMgNzYuNzYgNDYuOTRRNzYuNzYgNDkuNjMgNzcuNCA1Mi4wOFE3OC4wNSA1NC41MyA3OS40OCA1Ni40NFE4MC45MSA1OC4zNSA4My4yMSA1OS40NFE4NS41MiA2MC41NCA4OC44MiA2MC41NFogTTE0NS41NiA3Mi42OVExMzcuODggNzIuNjkgMTMyLjEyIDY5LjU4UTEyNi4zNyA2Ni40NyAxMjMuMTkgNjAuNjRRMTIwIDU0LjgyIDEyMCA0Ni44MVExMjAgMzguNjUgMTIzLjI0IDMyLjc4UTEyNi40NyAyNi45MiAxMzIuMTkgMjMuNzNRMTM3LjkxIDIwLjU0IDE0NS40NiAyMC41NFExNTMuMDggMjAuNTQgMTU4Ljc2IDIzLjc5UTE2NC40MyAyNy4wMyAxNjcuNTkgMzIuOTNRMTcwLjc1IDM4LjgyIDE3MC43NSA0Ni45OFExNzAuNzUgNTQuOTMgMTY3LjY1IDYwLjczUTE2NC41NiA2Ni41MyAxNTguOTIgNjkuNjFRMTUzLjI3IDcyLjY5IDE0NS41NiA3Mi42OVpNMTQ1LjM4IDYwLjM3UTE0OS44IDYwLjM3IDE1Mi40NyA1OC40NFExNTUuMTQgNTYuNTIgMTU2LjMzIDUzLjQyUTE1Ny41MiA1MC4zMiAxNTcuNTIgNDYuODdRMTU3LjUyIDQzLjQxIDE1Ni4zMyA0MC4yUTE1NS4xNCAzNyAxNTIuNSAzNC45NlExNDkuODYgMzIuOTMgMTQ1LjM4IDMyLjkzUTE0MSAzMi45MyAxMzguMzEgMzQuOTZRMTM1LjYxIDM3IDEzNC40MiA0MC4xOFExMzMuMjMgNDMuMzUgMTMzLjIzIDQ2Ljg3UTEzMy4yMyA1MC4zOCAxMzQuNDUgNTMuNDhRMTM1LjY3IDU2LjU4IDEzOC4zNCA1OC40N1ExNDEgNjAuMzcgMTQ1LjM4IDYwLjM3WiBNMTk1Ljg4IDcyLjY5UTE5Mi4yNSA3Mi42OSAxODguNTQgNzEuOVExODQuODQgNzEuMTIgMTgxLjY0IDY5LjI1UTE3OC40NCA2Ny4zOSAxNzYuMjYgNjQuMThRMTc0LjA3IDYwLjk2IDE3My4zOCA1Ni4xNEgxODYuOTlRMTg3LjYgNTcuOTMgMTg5LjA3IDU5LjE0UTE5MC41NCA2MC4zNSAxOTIuNTMgNjAuOTNRMTk0LjUyIDYxLjUyIDE5Ni41NSA2MS41MlExOTcuODYgNjEuNTIgMTk5LjIxIDYxLjMyUTIwMC41NiA2MS4xMyAyMDEuNzIgNjAuNTlRMjAyLjg3IDYwLjA0IDIwMy41NSA1OS4xMlEyMDQuMjMgNTguMiAyMDQuMjMgNTYuNzZRMjA0LjIzIDU1LjMgMjAzLjQgNTQuNDVRMjAyLjU2IDUzLjYxIDIwMS4xMSA1My4wOFExOTkuNjYgNTIuNTUgMTk3LjY4IDUyLjE3UTE5NS42MSA1MS42MyAxOTMuNDEgNTEuMjVRMTkxLjIxIDUwLjg4IDE4OS4wOCA1MC4zOFExODUuNDUgNDkuNDggMTgyLjE5IDQ3Ljg5UTE3OC45MiA0Ni4zMSAxNzYuODkgNDMuNDNRMTc0Ljg1IDQwLjU1IDE3NC44NSAzNS43OVExNzQuODUgMzEuNjQgMTc2LjYgMjguNzNRMTc4LjM1IDI1LjgyIDE4MS4zMiAyNC4wMlExODQuMyAyMi4yMSAxODcuOTggMjEuMzhRMTkxLjY1IDIwLjU0IDE5NS40NiAyMC41NFEyMDAuNjggMjAuNTQgMjA1LjA3IDIyLjIxUTIwOS40NSAyMy44OCAyMTIuMzYgMjcuNFEyMTUuMjcgMzAuOTEgMjE1LjkyIDM2LjQ4SDIwMy4wNFEyMDIuNjYgMzQuMzMgMjAwLjQ2IDMzLjAyUTE5OC4yNiAzMS43MiAxOTQuOTggMzEuNzJRMTkzLjc5IDMxLjcyIDE5Mi41MyAzMS45M1ExOTEuMjcgMzIuMTQgMTkwLjIgMzIuNjJRMTg5LjE0IDMzLjEgMTg4LjQ4IDMzLjk1UTE4Ny44MSAzNC43OSAxODcuODEgMzYuMDZRMTg3LjgxIDM3LjEzIDE4OC40MyAzOC4wM1ExODkuMDQgMzguOTIgMTkwLjI4IDM5LjUyUTE5MS41MiA0MC4xMyAxOTMuMjUgNDAuNTNRMTk2LjMyIDQxLjIgMTk5LjY2IDQxLjg0UTIwMyA0Mi40NyAyMDUuNjUgNDMuMThRMjA4Ljc4IDQzLjk3IDIxMS40NSA0NS40N1EyMTQuMTIgNDYuOTYgMjE1Ljc2IDQ5LjU5UTIxNy40IDUyLjIyIDIxNy40IDU2LjQ5UTIxNy40IDYxLjIzIDIxNS40OCA2NC4zN1EyMTMuNTYgNjcuNTEgMjEwLjM4IDY5LjMxUTIwNy4yMSA3MS4xMiAyMDMuNCA3MS45UTE5OS42IDcyLjY5IDE5NS44OCA3Mi42OVogTTI1MC43NSA3Mi42OVEyNDguMjggNzIuNjkgMjQ1LjU1IDcyLjIyUTI0Mi44MiA3MS43NSAyNDAuMTggNzAuMzZRMjM3LjU0IDY4Ljk3IDIzNS4yNCA2Ni4zN0wyMzUuMDggNzJIMjIxLjk1VjQuMDdIMjM1LjQxVjI3LjMyUTIzOC4zMSAyMy44OCAyNDIuNTYgMjIuMjFRMjQ2LjgyIDIwLjU0IDI1MS40MiAyMC41NFEyNTguODcgMjAuNTQgMjYzLjY4IDIzLjk1UTI2OC40OSAyNy4zNiAyNzAuODQgMzMuMjNRMjczLjIgMzkuMDkgMjczLjIgNDYuNjJRMjczLjIgNTQuMDUgMjcwLjc5IDU5Ljk1UTI2OC4zOCA2NS44NiAyNjMuNDMgNjkuMjdRMjU4LjQ5IDcyLjY5IDI1MC43NSA3Mi42OVpNMjQ3Ljg5IDYwLjcxUTI1Mi41NCA2MC43MSAyNTUuMTQgNTguNlEyNTcuNzQgNTYuNDkgMjU4LjgzIDUzLjE4UTI1OS45MSA0OS44OCAyNTkuOTEgNDYuMzVRMjU5LjkxIDQyLjc4IDI1OC43NCAzOS42OFEyNTcuNTcgMzYuNTggMjU0LjkzIDM0LjY4UTI1Mi4yOSAzMi43OSAyNDcuODcgMzIuNzlRMjQzLjggMzIuNzkgMjQwLjk5IDM0Ljc3UTIzOC4xOCAzNi43NSAyMzYuNzYgMzkuOTVRMjM1LjMzIDQzLjE0IDIzNS4zMyA0Ni43M1EyMzUuMzMgNTAuMzYgMjM2LjYzIDUzLjU4UTIzNy45MyA1Ni43OSAyNDAuNzEgNTguNzVRMjQzLjQ5IDYwLjcxIDI0Ny44OSA2MC43MVogTTMwMC42NSA5NS4zNVEyOTQuOTUgOTUuMzUgMjg5LjQyIDkzLjhRMjgzLjg5IDkyLjI2IDI3OSA4OC42M0wyODMuNTMgNzcuODJRMjg2LjU4IDgwLjEgMjkwLjc4IDgxLjYzUTI5NC45OSA4My4xNiAzMDAuMSA4My4xNlEzMDcuNTYgODMuMTYgMzEwLjY3IDc5LjU3UTMxMy43NyA3NS45OSAzMTMuNzcgNjkuNVY2Ni44NVEzMTIuMSA2OC45OSAzMDkuNjYgNzAuMjlRMzA3LjIyIDcxLjYgMzA0LjQ4IDcyLjE4UTMwMS43NSA3Mi43NyAyOTguOTYgNzIuNzdRMjkxLjY1IDcyLjc3IDI4Ny4yNCA2OS43MVEyODIuODQgNjYuNjQgMjgwLjg3IDYxLjMxUTI3OC45IDU1Ljk3IDI3OC45IDQ5LjE3VjIxLjQxSDI5Mi4zNlY0Ni40M1EyOTIuMzYgNDguODQgMjkyLjY4IDUxLjM1UTI5Mi45OSA1My44NiAyOTMuOTkgNTUuOTZRMjk0Ljk5IDU4LjA2IDI5Ny4wNiA1OS4zNFEyOTkuMTQgNjAuNjEgMzAyLjY1IDYwLjYxUTMwNy4yNiA2MC42MSAzMDkuNjIgNTguMzZRMzExLjk4IDU2LjEgMzEyLjgxIDUyLjYzUTMxMy42MyA0OS4xNSAzMTMuNjMgNDUuNDFWMjEuNDFIMzI3LjA5VjY0Ljc0UTMyNy4wOSA3MS42NSAzMjUuNzggNzcuMjlRMzI0LjQ2IDgyLjkyIDMyMS40NCA4Ni45NlEzMTguNDEgOTAuOTkgMzEzLjMyIDkzLjE3UTMwOC4yNCA5NS4zNSAzMDAuNjUgOTUuMzVaIE0zNTYuMzcgNzJRMzUwLjA0IDcyIDM0NS45OCA3MC40NFEzNDEuOTMgNjguODkgMzM5Ljk3IDY1LjIxUTMzOC4wMiA2MS41NCAzMzguMDIgNTUuMVYzMy4zOUgzMzAuNTFWMjEuNDFIMzM4LjAyVjcuODNIMzUxLjQ4VjIxLjQxSDM2Mi40OFYzMy4zOUgzNTEuNDhWNTMuMlEzNTEuNDggNTYuMzcgMzUyLjYgNTguMTdRMzUzLjcyIDU5Ljk2IDM1Ny44MSA1OS45NkgzNjIuMDJWNzJaIE0zODkuMTUgNzIuNjlRMzgxLjI1IDcyLjY5IDM3NS42NiA2OS40OVEzNzAuMDYgNjYuMyAzNjcuMDkgNjAuNVEzNjQuMTMgNTQuNyAzNjQuMTMgNDYuOTJRMzY0LjEzIDM5LjExIDM2Ny4xOCAzMy4xOVEzNzAuMjMgMjcuMjYgMzc1Ljg2IDIzLjlRMzgxLjQ4IDIwLjU0IDM4OS4yMiAyMC41NFEzOTQuOTQgMjAuNTQgMzk5LjMgMjIuNDhRNDAzLjY2IDI0LjQyIDQwNi42OCAyNy44OFE0MDkuNjkgMzEuMzMgNDExLjIgMzUuODhRNDEyLjcgNDAuNDQgNDEyLjYzIDQ1LjdRNDEyLjU5IDQ3LjAyIDQxMi40OCA0OC4yNlE0MTIuMzggNDkuNSA0MTIuMTEgNTAuODJIMzc3LjUxUTM3Ny43OCA1My42OCAzNzkuMTEgNTYuMDhRMzgwLjQ1IDU4LjQ4IDM4Mi44OSA1OS44OFEzODUuMzIgNjEuMjkgMzg4Ljk5IDYxLjI5UTM5MS4zNyA2MS4yOSAzOTMuNCA2MC43MlEzOTUuNDIgNjAuMTUgMzk2Ljg4IDU5LjAyUTM5OC4zNCA1Ny44OSAzOTguODYgNTYuMzNINDEyLjE3UTQxMC45IDYyLjA0IDQwNy40NyA2NS42N1E0MDQuMDQgNjkuMzEgMzk5LjI1IDcxUTM5NC40NiA3Mi42OSAzODkuMTUgNzIuNjlaTTM5OS43MiA0MS4zNlEzOTkuNjkgMzguNzYgMzk4LjQ3IDM2LjUxUTM5Ny4yNSAzNC4yNSAzOTQuODggMzIuODlRMzkyLjUxIDMxLjUzIDM4OC45MyAzMS41M1EzODUuMjcgMzEuNTMgMzgyLjgzIDMyLjk3UTM4MC4zOSAzNC40MSAzNzkuMTUgMzYuNjZRMzc3LjkxIDM4LjkyIDM3Ny43NiA0MS4zNloiLz48L3N2Zz4=" alt="Dosbyte" class="h-7 w-auto dark:hidden"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MTUuNjA4IDEwMCIgd2lkdGg9IjQxNS42MDgiIGhlaWdodD0iMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRvc2J5dGUiPjxwYXRoIGZpbGw9IiNkY2UzNWIiIGQ9Ik0wIDEzLjEyQzAgNy41MyA0LjUzIDMgMTAuMTIgM0wzMy44OCAzQzM5LjQ3IDMgNDQgNy41MyA0NCAxMy4xMkw0NCAxNC44OEM0NCAyMC40NyAzOS40NyAyNSAzMy44OCAyNUwyNi44NCAyNUMyNC4xNyAyNSAyMiAyNy4xNyAyMiAyOS44NEwyMiAzNS43OEMyMiA0MS4zNyAxNy40NyA0NS45IDExLjg4IDQ1LjlMMTAuMTIgNDUuOUM0LjUzIDQ1LjkgMCA0MS4zNyAwIDM1Ljc4eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0wIDU4LjIyQzAgNTIuNjMgNC41MyA0OC4xIDEwLjEyIDQ4LjFMMzMuODggNDguMUMzOS40NyA0OC4xIDQ0IDUyLjYzIDQ0IDU4LjIyTDQ0IDgwLjg4QzQ0IDg2LjQ3IDM5LjQ3IDkxIDMzLjg4IDkxTDMyLjEyIDkxQzI2LjUzIDkxIDIyIDg2LjQ3IDIyIDgwLjg4TDIyIDczLjg0QzIyIDcxLjE3IDE5LjgzIDY5IDE3LjE2IDY5TDEwLjEyIDY5QzQuNTMgNjkgMCA2NC40NyAwIDU4Ljg4eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik04Ni4xMSA3Mi42OVE3OC40MSA3Mi42OSA3My4zNyA2OS4xN1E2OC4zMyA2NS42NCA2NS44NSA1OS43NVE2My4zNiA1My44NiA2My4zNiA0Ni42OFE2My4zNiAzOS4wOSA2Ni4wNSAzMy4xOVE2OC43NCAyNy4yOCA3NC4wMiAyMy45MVE3OS4zIDIwLjU0IDg3LjEzIDIwLjU0UTg5Ljg4IDIwLjU0IDkyLjUgMjEuMTVROTUuMTIgMjEuNzUgOTcuNCAyMi45NVE5OS42OSAyNC4xNSAxMDEuMjYgMjYuMDdWNC4wN0gxMTQuNzJWNzJIMTAxLjY0TDEwMS40OSA2Ni4zMlE5OS43MSA2OC41MSA5Ny4zIDY5LjkxUTk0Ljg5IDcxLjMxIDkyLjA2IDcyUTg5LjI0IDcyLjY5IDg2LjExIDcyLjY5Wk04OC44MiA2MC41NFE5My4xNiA2MC41NCA5NS44OSA1OC41NVE5OC42MyA1Ni41NiA5OS45NiA1My4zN1ExMDEuMyA1MC4xNyAxMDEuMyA0Ni41OFExMDEuMyA0Mi44NSA5OS45OCAzOS43M1E5OC42NyAzNi42MSA5NS45MyAzNC43UTkzLjIgMzIuNzkgODguODQgMzIuNzlRODQuMzUgMzIuNzkgODEuNyAzNC44M1E3OS4wNSAzNi44NiA3Ny45IDQwLjFRNzYuNzYgNDMuMzMgNzYuNzYgNDYuOTRRNzYuNzYgNDkuNjMgNzcuNCA1Mi4wOFE3OC4wNSA1NC41MyA3OS40OCA1Ni40NFE4MC45MSA1OC4zNSA4My4yMSA1OS40NFE4NS41MiA2MC41NCA4OC44MiA2MC41NFogTTE0NS41NiA3Mi42OVExMzcuODggNzIuNjkgMTMyLjEyIDY5LjU4UTEyNi4zNyA2Ni40NyAxMjMuMTkgNjAuNjRRMTIwIDU0LjgyIDEyMCA0Ni44MVExMjAgMzguNjUgMTIzLjI0IDMyLjc4UTEyNi40NyAyNi45MiAxMzIuMTkgMjMuNzNRMTM3LjkxIDIwLjU0IDE0NS40NiAyMC41NFExNTMuMDggMjAuNTQgMTU4Ljc2IDIzLjc5UTE2NC40MyAyNy4wMyAxNjcuNTkgMzIuOTNRMTcwLjc1IDM4LjgyIDE3MC43NSA0Ni45OFExNzAuNzUgNTQuOTMgMTY3LjY1IDYwLjczUTE2NC41NiA2Ni41MyAxNTguOTIgNjkuNjFRMTUzLjI3IDcyLjY5IDE0NS41NiA3Mi42OVpNMTQ1LjM4IDYwLjM3UTE0OS44IDYwLjM3IDE1Mi40NyA1OC40NFExNTUuMTQgNTYuNTIgMTU2LjMzIDUzLjQyUTE1Ny41MiA1MC4zMiAxNTcuNTIgNDYuODdRMTU3LjUyIDQzLjQxIDE1Ni4zMyA0MC4yUTE1NS4xNCAzNyAxNTIuNSAzNC45NlExNDkuODYgMzIuOTMgMTQ1LjM4IDMyLjkzUTE0MSAzMi45MyAxMzguMzEgMzQuOTZRMTM1LjYxIDM3IDEzNC40MiA0MC4xOFExMzMuMjMgNDMuMzUgMTMzLjIzIDQ2Ljg3UTEzMy4yMyA1MC4zOCAxMzQuNDUgNTMuNDhRMTM1LjY3IDU2LjU4IDEzOC4zNCA1OC40N1ExNDEgNjAuMzcgMTQ1LjM4IDYwLjM3WiBNMTk1Ljg4IDcyLjY5UTE5Mi4yNSA3Mi42OSAxODguNTQgNzEuOVExODQuODQgNzEuMTIgMTgxLjY0IDY5LjI1UTE3OC40NCA2Ny4zOSAxNzYuMjYgNjQuMThRMTc0LjA3IDYwLjk2IDE3My4zOCA1Ni4xNEgxODYuOTlRMTg3LjYgNTcuOTMgMTg5LjA3IDU5LjE0UTE5MC41NCA2MC4zNSAxOTIuNTMgNjAuOTNRMTk0LjUyIDYxLjUyIDE5Ni41NSA2MS41MlExOTcuODYgNjEuNTIgMTk5LjIxIDYxLjMyUTIwMC41NiA2MS4xMyAyMDEuNzIgNjAuNTlRMjAyLjg3IDYwLjA0IDIwMy41NSA1OS4xMlEyMDQuMjMgNTguMiAyMDQuMjMgNTYuNzZRMjA0LjIzIDU1LjMgMjAzLjQgNTQuNDVRMjAyLjU2IDUzLjYxIDIwMS4xMSA1My4wOFExOTkuNjYgNTIuNTUgMTk3LjY4IDUyLjE3UTE5NS42MSA1MS42MyAxOTMuNDEgNTEuMjVRMTkxLjIxIDUwLjg4IDE4OS4wOCA1MC4zOFExODUuNDUgNDkuNDggMTgyLjE5IDQ3Ljg5UTE3OC45MiA0Ni4zMSAxNzYuODkgNDMuNDNRMTc0Ljg1IDQwLjU1IDE3NC44NSAzNS43OVExNzQuODUgMzEuNjQgMTc2LjYgMjguNzNRMTc4LjM1IDI1LjgyIDE4MS4zMiAyNC4wMlExODQuMyAyMi4yMSAxODcuOTggMjEuMzhRMTkxLjY1IDIwLjU0IDE5NS40NiAyMC41NFEyMDAuNjggMjAuNTQgMjA1LjA3IDIyLjIxUTIwOS40NSAyMy44OCAyMTIuMzYgMjcuNFEyMTUuMjcgMzAuOTEgMjE1LjkyIDM2LjQ4SDIwMy4wNFEyMDIuNjYgMzQuMzMgMjAwLjQ2IDMzLjAyUTE5OC4yNiAzMS43MiAxOTQuOTggMzEuNzJRMTkzLjc5IDMxLjcyIDE5Mi41MyAzMS45M1ExOTEuMjcgMzIuMTQgMTkwLjIgMzIuNjJRMTg5LjE0IDMzLjEgMTg4LjQ4IDMzLjk1UTE4Ny44MSAzNC43OSAxODcuODEgMzYuMDZRMTg3LjgxIDM3LjEzIDE4OC40MyAzOC4wM1ExODkuMDQgMzguOTIgMTkwLjI4IDM5LjUyUTE5MS41MiA0MC4xMyAxOTMuMjUgNDAuNTNRMTk2LjMyIDQxLjIgMTk5LjY2IDQxLjg0UTIwMyA0Mi40NyAyMDUuNjUgNDMuMThRMjA4Ljc4IDQzLjk3IDIxMS40NSA0NS40N1EyMTQuMTIgNDYuOTYgMjE1Ljc2IDQ5LjU5UTIxNy40IDUyLjIyIDIxNy40IDU2LjQ5UTIxNy40IDYxLjIzIDIxNS40OCA2NC4zN1EyMTMuNTYgNjcuNTEgMjEwLjM4IDY5LjMxUTIwNy4yMSA3MS4xMiAyMDMuNCA3MS45UTE5OS42IDcyLjY5IDE5NS44OCA3Mi42OVogTTI1MC43NSA3Mi42OVEyNDguMjggNzIuNjkgMjQ1LjU1IDcyLjIyUTI0Mi44MiA3MS43NSAyNDAuMTggNzAuMzZRMjM3LjU0IDY4Ljk3IDIzNS4yNCA2Ni4zN0wyMzUuMDggNzJIMjIxLjk1VjQuMDdIMjM1LjQxVjI3LjMyUTIzOC4zMSAyMy44OCAyNDIuNTYgMjIuMjFRMjQ2LjgyIDIwLjU0IDI1MS40MiAyMC41NFEyNTguODcgMjAuNTQgMjYzLjY4IDIzLjk1UTI2OC40OSAyNy4zNiAyNzAuODQgMzMuMjNRMjczLjIgMzkuMDkgMjczLjIgNDYuNjJRMjczLjIgNTQuMDUgMjcwLjc5IDU5Ljk1UTI2OC4zOCA2NS44NiAyNjMuNDMgNjkuMjdRMjU4LjQ5IDcyLjY5IDI1MC43NSA3Mi42OVpNMjQ3Ljg5IDYwLjcxUTI1Mi41NCA2MC43MSAyNTUuMTQgNTguNlEyNTcuNzQgNTYuNDkgMjU4LjgzIDUzLjE4UTI1OS45MSA0OS44OCAyNTkuOTEgNDYuMzVRMjU5LjkxIDQyLjc4IDI1OC43NCAzOS42OFEyNTcuNTcgMzYuNTggMjU0LjkzIDM0LjY4UTI1Mi4yOSAzMi43OSAyNDcuODcgMzIuNzlRMjQzLjggMzIuNzkgMjQwLjk5IDM0Ljc3UTIzOC4xOCAzNi43NSAyMzYuNzYgMzkuOTVRMjM1LjMzIDQzLjE0IDIzNS4zMyA0Ni43M1EyMzUuMzMgNTAuMzYgMjM2LjYzIDUzLjU4UTIzNy45MyA1Ni43OSAyNDAuNzEgNTguNzVRMjQzLjQ5IDYwLjcxIDI0Ny44OSA2MC43MVogTTMwMC42NSA5NS4zNVEyOTQuOTUgOTUuMzUgMjg5LjQyIDkzLjhRMjgzLjg5IDkyLjI2IDI3OSA4OC42M0wyODMuNTMgNzcuODJRMjg2LjU4IDgwLjEgMjkwLjc4IDgxLjYzUTI5NC45OSA4My4xNiAzMDAuMSA4My4xNlEzMDcuNTYgODMuMTYgMzEwLjY3IDc5LjU3UTMxMy43NyA3NS45OSAzMTMuNzcgNjkuNVY2Ni44NVEzMTIuMSA2OC45OSAzMDkuNjYgNzAuMjlRMzA3LjIyIDcxLjYgMzA0LjQ4IDcyLjE4UTMwMS43NSA3Mi43NyAyOTguOTYgNzIuNzdRMjkxLjY1IDcyLjc3IDI4Ny4yNCA2OS43MVEyODIuODQgNjYuNjQgMjgwLjg3IDYxLjMxUTI3OC45IDU1Ljk3IDI3OC45IDQ5LjE3VjIxLjQxSDI5Mi4zNlY0Ni40M1EyOTIuMzYgNDguODQgMjkyLjY4IDUxLjM1UTI5Mi45OSA1My44NiAyOTMuOTkgNTUuOTZRMjk0Ljk5IDU4LjA2IDI5Ny4wNiA1OS4zNFEyOTkuMTQgNjAuNjEgMzAyLjY1IDYwLjYxUTMwNy4yNiA2MC42MSAzMDkuNjIgNTguMzZRMzExLjk4IDU2LjEgMzEyLjgxIDUyLjYzUTMxMy42MyA0OS4xNSAzMTMuNjMgNDUuNDFWMjEuNDFIMzI3LjA5VjY0Ljc0UTMyNy4wOSA3MS42NSAzMjUuNzggNzcuMjlRMzI0LjQ2IDgyLjkyIDMyMS40NCA4Ni45NlEzMTguNDEgOTAuOTkgMzEzLjMyIDkzLjE3UTMwOC4yNCA5NS4zNSAzMDAuNjUgOTUuMzVaIE0zNTYuMzcgNzJRMzUwLjA0IDcyIDM0NS45OCA3MC40NFEzNDEuOTMgNjguODkgMzM5Ljk3IDY1LjIxUTMzOC4wMiA2MS41NCAzMzguMDIgNTUuMVYzMy4zOUgzMzAuNTFWMjEuNDFIMzM4LjAyVjcuODNIMzUxLjQ4VjIxLjQxSDM2Mi40OFYzMy4zOUgzNTEuNDhWNTMuMlEzNTEuNDggNTYuMzcgMzUyLjYgNTguMTdRMzUzLjcyIDU5Ljk2IDM1Ny44MSA1OS45NkgzNjIuMDJWNzJaIE0zODkuMTUgNzIuNjlRMzgxLjI1IDcyLjY5IDM3NS42NiA2OS40OVEzNzAuMDYgNjYuMyAzNjcuMDkgNjAuNVEzNjQuMTMgNTQuNyAzNjQuMTMgNDYuOTJRMzY0LjEzIDM5LjExIDM2Ny4xOCAzMy4xOVEzNzAuMjMgMjcuMjYgMzc1Ljg2IDIzLjlRMzgxLjQ4IDIwLjU0IDM4OS4yMiAyMC41NFEzOTQuOTQgMjAuNTQgMzk5LjMgMjIuNDhRNDAzLjY2IDI0LjQyIDQwNi42OCAyNy44OFE0MDkuNjkgMzEuMzMgNDExLjIgMzUuODhRNDEyLjcgNDAuNDQgNDEyLjYzIDQ1LjdRNDEyLjU5IDQ3LjAyIDQxMi40OCA0OC4yNlE0MTIuMzggNDkuNSA0MTIuMTEgNTAuODJIMzc3LjUxUTM3Ny43OCA1My42OCAzNzkuMTEgNTYuMDhRMzgwLjQ1IDU4LjQ4IDM4Mi44OSA1OS44OFEzODUuMzIgNjEuMjkgMzg4Ljk5IDYxLjI5UTM5MS4zNyA2MS4yOSAzOTMuNCA2MC43MlEzOTUuNDIgNjAuMTUgMzk2Ljg4IDU5LjAyUTM5OC4zNCA1Ny44OSAzOTguODYgNTYuMzNINDEyLjE3UTQxMC45IDYyLjA0IDQwNy40NyA2NS42N1E0MDQuMDQgNjkuMzEgMzk5LjI1IDcxUTM5NC40NiA3Mi42OSAzODkuMTUgNzIuNjlaTTM5OS43MiA0MS4zNlEzOTkuNjkgMzguNzYgMzk4LjQ3IDM2LjUxUTM5Ny4yNSAzNC4yNSAzOTQuODggMzIuODlRMzkyLjUxIDMxLjUzIDM4OC45MyAzMS41M1EzODUuMjcgMzEuNTMgMzgyLjgzIDMyLjk3UTM4MC4zOSAzNC40MSAzNzkuMTUgMzYuNjZRMzc3LjkxIDM4LjkyIDM3Ny43NiA0MS4zNloiLz48L3N2Zz4=" alt="Dosbyte" class="h-7 w-auto hidden dark:block">
       </a>
-      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-500">
-        <a href="#servicios" class="hover:text-slate-900 transition-colors">Servicios</a>
-        <a href="#proceso" class="hover:text-slate-900 transition-colors">Cómo trabajamos</a>
-        <a href="#proyectos" class="hover:text-slate-900 transition-colors">Trabajos</a>
-        <a href="#precios" class="hover:text-slate-900 transition-colors">Precios</a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <a href="#servicios" data-i18n="nav.serv" class="hover:text-slate-900 dark:hover:text-white transition-colors">Servicios</a>
+        <a href="#proyectos" data-i18n="nav.work" class="hover:text-slate-900 dark:hover:text-white transition-colors">Trabajos</a>
+        <a href="#precios" data-i18n="nav.price" class="hover:text-slate-900 dark:hover:text-white transition-colors">Precios</a>
+        <a href="quenecesitas.html" data-i18n="nav.guia" class="px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 font-semibold hover:bg-brand-100 dark:hover:bg-brand-500/25 transition-colors">¿Qué necesitás?</a>
       </div>
       <div class="flex items-center gap-2">
-        <a href="#contacto" class="text-sm font-semibold px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition-colors shadow-sm shadow-brand-600/20">Hablemos</a>
-        <button id="menu-btn" aria-label="Abrir menú" onclick="toggleMenu()" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 transition-colors"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <div class="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs font-bold">
+          <button id="lang-es" onclick="setLang('es')" class="px-2 py-1 transition-colors">ES</button>
+          <button id="lang-en" onclick="setLang('en')" class="px-2 py-1 transition-colors">EN</button>
+        </div>
+        <button id="theme-btn" aria-label="Cambiar tema" onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+        <a href="#contacto" data-i18n="nav.cta" class="hidden sm:inline-flex text-sm font-semibold px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition-colors shadow-sm shadow-brand-600/20">Hablemos</a>
+        <button id="menu-btn" aria-label="Abrir menú" onclick="toggleMenu()" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
-    <div id="menu-panel" class="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-lg overflow-hidden hidden">
-      <a href="#servicios" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Servicios</a>
-      <a href="#proceso" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Cómo trabajamos</a>
-      <a href="#proyectos" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50 border-b border-slate-100">Trabajos</a>
-      <a href="#precios" onclick="closeMenu()" class="block px-5 py-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Precios</a>
+    <div id="menu-panel" class="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-lg overflow-hidden hidden">
+      <a href="#servicios" onclick="closeMenu()" data-i18n="nav.serv" class="block px-5 py-3.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800">Servicios</a>
+      <a href="#proyectos" onclick="closeMenu()" data-i18n="nav.work" class="block px-5 py-3.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800">Trabajos</a>
+      <a href="#precios" onclick="closeMenu()" data-i18n="nav.price" class="block px-5 py-3.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800">Precios</a>
+      <a href="quenecesitas.html" onclick="closeMenu()" data-i18n="nav.guia" class="block px-5 py-3.5 text-sm font-semibold text-brand-600 dark:text-brand-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800">¿Qué necesitás?</a>
+      <a href="#contacto" onclick="closeMenu()" data-i18n="nav.cta" class="block px-5 py-3.5 text-sm font-semibold text-brand-600 dark:text-brand-300 hover:bg-slate-50 dark:hover:bg-slate-800">Hablemos</a>
     </div>
   </nav>
 
   <!-- HERO -->
-  <header class="relative overflow-hidden pt-40 pb-28 px-6">
+  <header class="relative overflow-hidden pt-24 md:pt-24 pb-14 md:pb-16 px-6">
     <div class="absolute inset-0 dot-grid"></div>
-    <div class="relative max-w-3xl mx-auto text-center" data-hero>
-      <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-brand-600 mb-6" style="--d:60ms">Estudio de tecnología · La Plata</p>
-      <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.08] mb-6">
-        El <span class="grad-text">salto digital</span><br>que tu negocio necesita
-      </h1>
-      <p class="reveal text-lg text-slate-500 max-w-xl mx-auto mb-9 leading-relaxed" style="--d:290ms">
-        Sitios, apps y automatizaciones pensados para resolver eso que hoy tu negocio hace a mano.
-      </p>
-      <div class="reveal flex gap-3 justify-center flex-wrap" style="--d:400ms">
-        <a href="#proyectos" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors shadow-md shadow-brand-600/25 flex items-center gap-2">Lo que hacemos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-        <a href="#contacto" class="px-6 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold transition-colors shadow-sm">Escribinos</a>
+    <div class="relative max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-8 items-center">
+      <div class="text-center lg:text-left min-w-0" data-hero>
+        <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-brand-600 dark:text-brand-400 mb-3" style="--d:60ms" data-i18n="hero.eyebrow">Estudio de tecnología · La Plata</p>
+        <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.08] mb-4">
+          El <span class="grad-text">salto digital</span><br>que tu negocio necesita
+        </h1>
+        <p class="reveal text-lg text-slate-500 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 mb-6 leading-relaxed" style="--d:290ms" data-i18n="hero.sub">
+          Sitios, apps y automatizaciones pensados para resolver eso que hoy tu negocio hace a mano.
+        </p>
+        <div class="reveal flex gap-3 justify-center lg:justify-start flex-wrap" style="--d:400ms">
+          <a href="#proyectos" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors shadow-md shadow-brand-600/25 flex items-center gap-2"><span data-i18n="hero.cta1">Lo que hacemos</span> <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          <a href="#contacto" data-i18n="hero.cta2" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold transition-colors shadow-sm">Escribinos</a>
+        </div>
+      </div>
+      <div class="db w-full max-w-[400px] min-w-0 mx-auto lg:mx-0 lg:justify-self-end">
+<div class="hx-escenario">
+<div class="hx-bloque"><div class="hx-web" role="img" aria-label="Una web en construcción: cada línea de código suma una parte del sitio hasta que queda publicada">
+<div class="hx-browser"><div class="hx-browser__barra"><i></i><i></i><i></i><span>tunegocio.com.ar</span></div>
+<div class="hx-sitio"><div class="hx-sitio__menu" data-pieza><b><span class="hx-marca"></span><span data-i18n="pz.biz">Tu negocio</span></b><span data-i18n="pz.prod">Productos</span><span data-i18n="pz.hor">Horarios</span><span data-i18n="pz.con">Contacto</span></div>
+<div class="hx-sitio__hero" data-pieza><strong data-i18n="pz.cat">Todo tu catálogo, online</strong><span class="hx-btn" data-i18n="pz.ver">Ver productos</span></div>
+<ul class="hx-sitio__productos" data-pieza><li><span class="hx-foto"></span><em></em><small>$ 4.500</small></li><li><span class="hx-foto"></span><em></em><small>$ 4.500</small></li><li><span class="hx-foto"></span><em></em><small>$ 4.500</small></li></ul>
+<span class="hx-wsp" data-pieza><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.5z" fill="currentColor"/></svg></span></div></div>
+<div class="hx-lista"><span class="hx-lista__tab" data-i18n="pz.incl">Incluido en tu web</span><ul><li data-check><span class="hx-caja"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b data-i18n="pz.d1">Dominio propio</b><small>tunegocio.com.ar</small></span></li><li data-check><span class="hx-caja"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b data-i18n="pz.d2">Correos profesionales</b><small>hola@tunegocio.com.ar</small></span></li><li data-check><span class="hx-caja"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b data-i18n="pz.d3">Formulario de contacto</b><small data-i18n="pz.d3s">Las consultas llegan a tu mail</small></span></li></ul><p class="hx-publicar" data-check data-i18n="pz.pub">✓ Publicada en tunegocio.com.ar</p></div></div></div>
+<span class="hx-celda" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
       </div>
     </div>
   </header>
@@ -105,48 +266,48 @@
   <!-- SERVICIOS -->
   <section id="servicios" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
-      <div class="max-w-xl mb-12 reveal">
-        <p class="text-brand-600 font-semibold text-sm mb-2">Servicios</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">¿Qué podemos hacer por tu negocio?</h2>
-        <p class="text-slate-500">Todo lo que necesitás para profesionalizar tu operación y sacarte trabajo repetitivo de encima.</p>
+      <div class="mb-12 reveal">
+        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="serv.eyebrow">Servicios</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" data-i18n="serv.title">¿Qué podemos hacer por tu negocio?</h2>
+        <p class="text-slate-500 dark:text-slate-400" data-i18n="serv.sub">Todo lo que necesitás para profesionalizar tu operación y sacarte trabajo repetitivo de encima.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4" data-stagger>
 
-        <!-- Card grande 1 -->
-        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+        <div class="bento relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col reveal">
           <div class="flex items-start justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600"><i data-lucide="globe" class="w-5 h-5"></i></div>
+            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 ico flex items-center justify-center text-brand-600 dark:text-brand-300"><i data-lucide="globe" class="w-5 h-5 anim-spin"></i></div>
           </div>
-          <h3 class="text-slate-900 font-bold text-lg mb-2">Tu negocio en internet</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-4">Una web profesional con tu catálogo, tus horarios y un botón de WhatsApp. Para que cuando te busquen en Google te encuentren a vos y no a la competencia.</p>
-          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> sitio para estudio profesional, catálogo online, landing para captar consultas.</p>
+          <i data-lucide="globe" class="absolute -top-6 -right-6 w-24 h-24 text-brand-500/[0.07] dark:text-brand-400/[0.08] pointer-events-none" aria-hidden="true"></i>
+          <h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2" data-i18n="serv.1.t">Tu negocio en internet</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4" data-i18n="serv.1.d">Una web profesional con tu catálogo, tus horarios y un botón de WhatsApp. Para que cuando te busquen en Google te encuentren a vos y no a la competencia.</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800"><span class="font-semibold text-slate-500 dark:text-slate-400" data-i18n="serv.examples">Ejemplos:</span> <span data-i18n="serv.1.e">sitio para estudio profesional, catálogo online, landing para captar consultas.</span></p>
         </div>
 
-        <!-- Card chica 2 -->
-        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
-          <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600 mb-4"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></div>
-          <h3 class="text-slate-900 font-bold text-lg mb-2">Apps que te ahorran laburo</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-4">Sistemas internos para ordenar lo que hoy manejás en planillas o en la cabeza. Turnos, pedidos, stock, clientes, cobros.</p>
-          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> reservas, panel de pedidos, control de stock.</p>
+        <div class="bento relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col reveal">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 ico flex items-center justify-center text-brand-600 dark:text-brand-300 mb-4"><i data-lucide="layout-dashboard" class="w-5 h-5 anim-pulse"></i></div>
+          <i data-lucide="layout-dashboard" class="absolute -top-6 -right-6 w-24 h-24 text-brand-500/[0.07] dark:text-brand-400/[0.08] pointer-events-none" aria-hidden="true"></i>
+          <h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2" data-i18n="serv.2.t">Apps que te ahorran laburo</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4" data-i18n="serv.2.d">Sistemas internos para ordenar lo que hoy manejás en planillas o en la cabeza. Turnos, pedidos, stock, clientes, cobros.</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800"><span class="font-semibold text-slate-500 dark:text-slate-400" data-i18n="serv.examples">Ejemplos:</span> <span data-i18n="serv.2.e">reservas, panel de pedidos, control de stock, formularios.</span></p>
         </div>
 
-        <!-- Card chica 3 -->
-        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
-          <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600 mb-4"><i data-lucide="bot" class="w-5 h-5"></i></div>
-          <h3 class="text-slate-900 font-bold text-lg mb-2">Respuestas automáticas</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-4">Un asistente que responde las preguntas típicas de tus clientes 24/7 por WhatsApp o tu web. Horarios, precios, disponibilidad, lo que sea.</p>
-          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> bot de FAQ, asistente de ventas, agendamiento.</p>
+        <div class="bento relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col reveal">
+          <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 ico flex items-center justify-center text-brand-600 dark:text-brand-300 mb-4"><i data-lucide="bot" class="w-5 h-5 anim-wiggle"></i></div>
+          <i data-lucide="bot" class="absolute -top-6 -right-6 w-24 h-24 text-brand-500/[0.07] dark:text-brand-400/[0.08] pointer-events-none" aria-hidden="true"></i>
+          <h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2" data-i18n="serv.3.t">Respuestas automáticas</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4" data-i18n="serv.3.d">Un asistente que responde las preguntas típicas de tus clientes 24/7 por WhatsApp o tu web. Y también puede mandar novedades, recordatorios y newsletters por su cuenta.</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800"><span class="font-semibold text-slate-500 dark:text-slate-400" data-i18n="serv.examples">Ejemplos:</span> <span data-i18n="serv.3.e">bot de FAQ, mails automáticos, newsletters, recordatorios, agendamiento.</span></p>
         </div>
 
-        <!-- Card grande 4 -->
-        <div class="bento rounded-2xl border border-slate-200/80 bg-white p-6 flex flex-col reveal">
+        <div class="bento relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col reveal">
           <div class="flex items-start justify-between mb-4">
-            <div class="w-11 h-11 rounded-xl bg-brand-50 border border-brand-100 ico flex items-center justify-center text-brand-600"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+            <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 ico flex items-center justify-center text-brand-600 dark:text-brand-300"><i data-lucide="life-buoy" class="w-5 h-5 anim-spin"></i></div>
           </div>
-          <h3 class="text-slate-900 font-bold text-lg mb-2">Soporte y mantenimiento</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-4">No te dejamos tirado después de entregarte el proyecto. Actualizaciones, cambios, nuevas funciones. Estamos cuando necesites.</p>
-          <p class="text-xs text-slate-400 mt-auto pt-3 border-t border-slate-100"><span class="font-semibold text-slate-500">Ejemplos:</span> mantenimiento mensual, mejoras evolutivas, soporte prioritario.</p>
+          <i data-lucide="life-buoy" class="absolute -top-6 -right-6 w-24 h-24 text-brand-500/[0.07] dark:text-brand-400/[0.08] pointer-events-none" aria-hidden="true"></i>
+          <h3 class="text-slate-900 dark:text-white font-bold text-lg mb-2" data-i18n="serv.4.t">Soporte y mantenimiento</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4" data-i18n="serv.4.d">No te dejamos tirado después de entregarte el proyecto. Actualizaciones, cambios, nuevas funciones. Estamos cuando necesites.</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800"><span class="font-semibold text-slate-500 dark:text-slate-400" data-i18n="serv.examples">Ejemplos:</span> <span data-i18n="serv.4.e">mantenimiento mensual, mejoras evolutivas, soporte prioritario.</span></p>
         </div>
 
       </div>
@@ -154,34 +315,34 @@
   </section>
 
   <!-- PROCESO -->
-  <section id="proceso" class="py-24 px-6 bg-white border-y border-slate-200/70">
+  <section id="proceso" class="py-24 px-6 bg-white dark:bg-slate-900/30 border-y border-slate-200/70 dark:border-slate-800">
     <div class="max-w-5xl mx-auto">
       <div class="max-w-xl mb-14 reveal">
-        <p class="text-brand-600 font-semibold text-sm mb-2">Cómo trabajamos</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Simple y sin vueltas</h2>
+        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="proc.eyebrow">Cómo trabajamos</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="proc.title">Simple y sin vueltas</h2>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
         <div class="step" style="--d:0ms">
-          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100"></div>
+          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100 dark:from-brand-500 dark:to-brand-500/10"></div>
           <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">1</div>
           <div class="body">
-            <h3 class="text-slate-900 font-bold mb-2">Nos contás qué necesitás</h3>
-            <p class="text-sm text-slate-500 leading-relaxed">Nos escribís, charlamos y entendemos bien tu negocio y qué es lo que te está faltando.</p>
+            <h3 class="text-slate-900 dark:text-white font-bold mb-2" data-i18n="proc.1.t">Nos contás qué necesitás</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="proc.1.d">Nos escribís, charlamos y entendemos bien tu negocio y qué es lo que te está faltando.</p>
           </div>
         </div>
         <div class="step" style="--d:450ms">
-          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100"></div>
+          <div class="line hidden md:block absolute top-5 left-14 right-6 h-0.5 bg-gradient-to-r from-brand-300 to-brand-100 dark:from-brand-500 dark:to-brand-500/10"></div>
           <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">2</div>
           <div class="body">
-            <h3 class="text-slate-900 font-bold mb-2">Te armamos una propuesta</h3>
-            <p class="text-sm text-slate-500 leading-relaxed">Te pasamos qué haríamos, cuánto sale y en cuánto tiempo. Precio cerrado, sin sorpresas.</p>
+            <h3 class="text-slate-900 dark:text-white font-bold mb-2" data-i18n="proc.2.t">Te armamos una propuesta</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="proc.2.d">Te pasamos qué haríamos, cuánto sale y en cuánto tiempo. Precio cerrado, sin sorpresas.</p>
           </div>
         </div>
         <div class="step" style="--d:900ms">
           <div class="badge relative w-10 h-10 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-4 shadow-md shadow-brand-600/25">3</div>
           <div class="body">
-            <h3 class="text-slate-900 font-bold mb-2">Lo desarrollamos a medida</h3>
-            <p class="text-sm text-slate-500 leading-relaxed">Lo construimos, lo probamos y te enseñamos a usarlo para que lo manejes vos.</p>
+            <h3 class="text-slate-900 dark:text-white font-bold mb-2" data-i18n="proc.3.t">Lo desarrollamos a medida</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="proc.3.d">Lo construimos, lo probamos y te enseñamos a usarlo para que lo manejes vos.</p>
           </div>
         </div>
       </div>
@@ -192,70 +353,89 @@
   <section id="proyectos" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
       <div class="max-w-xl mb-12 reveal">
-        <p class="text-brand-600 font-semibold text-sm mb-2">Trabajos</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Trabajos realizados</h2>
-        <p class="text-slate-500">Proyectos reales que diseñamos, desarrollamos y están funcionando hoy.</p>
+        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="work.eyebrow">Trabajos</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" data-i18n="work.title">Trabajos realizados</h2>
+        <p class="text-slate-500 dark:text-slate-400" data-i18n="work.sub">Proyectos reales que diseñamos, desarrollamos y están funcionando hoy.</p>
       </div>
 
       <div class="flex justify-center mb-10">
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
-          <button id="btn-pc" onclick="setVista('pc')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i>Computadora</button>
-          <button id="btn-mobile" onclick="setVista('mobile')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i>Celular</button>
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <button id="btn-pc" onclick="setVista('pc')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i><span data-i18n="work.pc">Computadora</span></button>
+          <button id="btn-mobile" onclick="setVista('mobile')" class="vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i><span data-i18n="work.mobile">Celular</span></button>
         </div>
       </div>
 
-      <h3 class="text-sm font-semibold text-slate-900 mb-4">Sitios web</h3>
-      <div class="vista-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="proyectos-grid"></div>
-      <h3 class="text-sm font-semibold text-slate-900 mb-4">Sistemas y aplicaciones</h3>
-      <div class="vista-grid grid md:grid-cols-2 gap-6" id="sistemas-grid"></div>
+      <div class="reveal">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-4" data-i18n="work.sites">Sitios web</h3>
+        <div class="vista-grid grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="proyectos-grid"></div>
+      </div>
+      <div class="reveal">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-4" data-i18n="work.systems">Sistemas y aplicaciones</h3>
+        <div class="vista-grid grid md:grid-cols-2 gap-6" id="sistemas-grid"></div>
+      </div>
     </div>
   </section>
 
   <!-- PRECIOS -->
-  <section id="precios" class="py-24 px-6 bg-white border-y border-slate-200/70">
+  <section id="precios" class="py-24 px-6 bg-white dark:bg-slate-900/30 border-y border-slate-200/70 dark:border-slate-800">
     <div class="max-w-5xl mx-auto">
       <div class="max-w-xl mb-12 reveal">
-        <p class="text-brand-600 font-semibold text-sm mb-2">Precios</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Transparentes desde el primer día</h2>
-        <p class="text-slate-500">Precios orientativos en dólares, sin impuestos. Cada proyecto se cotiza a medida, pero así arrancamos la charla.</p>
+        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="price.eyebrow">Precios</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" data-i18n="price.title">Transparentes desde el primer día</h2>
+        <p class="text-slate-500 dark:text-slate-400" data-i18n="price.sub">Precios orientativos en dólares, sin impuestos. Cada proyecto se cotiza a medida, pero así arrancamos la charla.</p>
       </div>
-      <div class="grid md:grid-cols-3 gap-5" data-stagger>
-        <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 reveal">
-          <p class="text-sm text-slate-400 font-medium mb-1">Web informativa</p>
-          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 300</p>
-          <p class="text-xs text-slate-400 mb-5">pago único</p>
-          <ul class="text-sm text-slate-500 space-y-2.5">
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Diseño a medida de tu negocio</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Se ve bien en el celular y en la compu</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Botón de WhatsApp y formulario de contacto</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> La publicamos y queda lista para que te encuentren</li>
+      <div class="grid md:grid-cols-3 gap-5 items-stretch" data-stagger>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 reveal flex flex-col">
+          <p class="text-sm text-slate-400 dark:text-slate-500 font-medium mb-1" data-i18n="price.1.name">Web base</p>
+          <p class="text-3xl font-extrabold text-slate-900 dark:text-white mb-1">USD 290</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mb-5" data-i18n="price.once">pago único</p>
+          <ul class="text-sm text-slate-500 dark:text-slate-400 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.1.b1">Diseño a medida de tu negocio</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.1.b2">Se ve bien en el celular y en la compu</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.1.b3">Botón de WhatsApp y formulario de contacto</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.1.b4">Dominio y mail incluidos</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.1.b5">La publicamos lista para que te encuentren</span></li>
           </ul>
+          <div class="mt-auto">
+          <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-brand-500 shrink-0"></i> <span data-i18n="price.1.maint">Mantenimiento: 7 USD/mes o 60 USD/año</span></p>
+          <a href="#contacto" class="mt-5 w-full block py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-slate-700 dark:text-slate-200 text-sm font-semibold text-center transition-colors" data-i18n="price.cta">Consultar</a>
+          </div>
         </div>
-        <div class="rounded-2xl border-2 border-brand-300 bg-white p-6 reveal relative shadow-lg shadow-brand-600/10">
-          <div class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-brand-600 text-white text-xs font-semibold">Popular</div>
-          <p class="text-sm text-slate-400 font-medium mb-1">Web que actualizás vos</p>
-          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 500</p>
-          <p class="text-xs text-slate-400 mb-5">pago único</p>
-          <ul class="text-sm text-slate-500 space-y-2.5">
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Todo lo de la web informativa</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Un panel para cambiar textos, fotos y precios</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> La manejás sin depender de nadie</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Te enseñamos a usarla</li>
+        <div class="plan-lima db-muesca db-muesca--arriba bg-[#dce35b] p-6 pt-11 reveal relative flex flex-col shadow-lg shadow-brand-900/10">
+          <div class="absolute top-5 left-6 px-3 py-1 rounded-full bg-[#131b3a] text-[#dce35b] text-xs font-semibold" data-i18n="price.popular">Recomendado</div>
+          <p class="text-sm text-[#131b3a]/70 font-medium mb-1" data-i18n="price.2.name">Web + panel de administración</p>
+          <p class="text-3xl font-extrabold text-[#131b3a] mb-1">USD 480</p>
+          <p class="text-xs text-[#131b3a]/70 mb-5" data-i18n="price.once">pago único</p>
+          <ul class="text-sm text-[#131b3a]/85 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#131b3a] mt-0.5 shrink-0"></i> <span data-i18n="price.2.b1">Todo lo de la web base</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#131b3a] mt-0.5 shrink-0"></i> <span data-i18n="price.2.b2">Un panel para editar textos, fotos y precios</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#131b3a] mt-0.5 shrink-0"></i> <span data-i18n="price.2.b3">La manejás sin depender de nadie</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#131b3a] mt-0.5 shrink-0"></i> <span data-i18n="price.2.b4">Dominio y mail incluidos</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#131b3a] mt-0.5 shrink-0"></i> <span data-i18n="price.2.b5">Te enseñamos a usarla</span></li>
           </ul>
+          <div class="mt-auto">
+          <p class="flex items-center gap-1.5 text-xs text-[#131b3a]/85 mt-4 pt-4 border-t border-[#131b3a]/15"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#131b3a] shrink-0"></i> <span data-i18n="price.2.maint">Mantenimiento: 10 USD/mes o 100 USD/año</span></p>
+          <a href="#contacto" class="mt-5 w-full block py-2.5 rounded-xl bg-[#131b3a] hover:bg-[#0f1c57] text-white text-sm font-semibold text-center transition-colors" data-i18n="price.cta">Consultar</a>
+          </div>
         </div>
-        <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 reveal">
-          <p class="text-sm text-slate-400 font-medium mb-1">Apps y sistemas a medida</p>
-          <p class="text-3xl font-extrabold text-slate-900 mb-1">USD 1.000</p>
-          <p class="text-xs text-slate-400 mb-5">desde · según el proyecto</p>
-          <ul class="text-sm text-slate-500 space-y-2.5">
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Hecha para cómo trabaja tu negocio</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Automatiza el trabajo repetitivo</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Se conecta con lo que ya usás</li>
-            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> Presupuesto cerrado antes de arrancar</li>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 reveal flex flex-col">
+          <p class="text-sm text-slate-400 dark:text-slate-500 font-medium mb-1" data-i18n="price.3.name">Desarrollos a medida</p>
+          <p class="text-3xl font-extrabold text-slate-900 dark:text-white mb-1" data-i18n="price.3.price">A cotizar</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mb-5" data-i18n="price.from">según el proyecto</p>
+          <ul class="text-sm text-slate-500 dark:text-slate-400 space-y-2.5">
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b1">Sistema de mails</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b2">Sistema de cobros</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b3">Gestión de proyectos</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b4">Gestión contable</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b5">Control de stock</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i> <span data-i18n="price.3.b6">Y todo lo que tu negocio necesite</span></li>
           </ul>
+          <div class="mt-auto">
+          <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-brand-500 shrink-0"></i> <span data-i18n="price.3.note">Presupuesto cerrado antes de arrancar</span></p>
+          <a href="#contacto" class="mt-5 w-full block py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-slate-700 dark:text-slate-200 text-sm font-semibold text-center transition-colors" data-i18n="price.cta">Consultar</a>
+          </div>
         </div>
       </div>
-      <p class="text-center text-xs text-slate-400 mt-6"><span class="font-semibold text-slate-500">Extras que se pueden sumar aparte:</span> dominio propio y mails con tu nombre · mantenimiento mensual · cobros por internet. Lo vemos según lo que necesites.</p>
     </div>
   </section>
 
@@ -263,123 +443,166 @@
   <section id="contacto" class="py-24 px-6">
     <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <p class="text-brand-600 font-semibold text-sm mb-2">Contacto</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">¿Tenés un proyecto en mente?</h2>
-        <p class="text-slate-500 mb-8 leading-relaxed">Contanos qué necesitás y te armamos una propuesta concreta. Sin compromiso, sin letra chica.</p>
+        <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="contact.eyebrow">Contacto</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4" data-i18n="contact.title">¿Tenés un proyecto en mente?</h2>
+        <p class="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed" data-i18n="contact.sub">Contanos qué necesitás y te armamos una propuesta concreta. Sin compromiso, sin letra chica.</p>
         <div class="space-y-3">
-          <a href="https://wa.me/5492215550000" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-600 hover:text-brand-700 transition-colors">
-            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
-            <span class="font-medium">WhatsApp</span>
+          <a href="https://wa.me/5492214287466" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold transition-colors shadow-md shadow-emerald-500/20"><i data-lucide="message-circle" class="w-5 h-5"></i> <span data-i18n="contact.waBtn">Escribinos por WhatsApp</span></a>
+          <p class="text-xs text-slate-400 dark:text-slate-500" data-i18n="contact.waNote">Te respondemos directo a tu chat. Si preferís, dejanos tus datos en el formulario.</p>
+          <a href="mailto:contacto@dosbyte.com" class="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 transition-colors">
+            <span class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 flex items-center justify-center text-brand-600 dark:text-brand-300"><i data-lucide="mail" class="w-5 h-5"></i></span>
+            <span class="font-medium">contacto@dosbyte.com</span>
           </a>
-          <a href="mailto:contacto@hechodigital.com" class="flex items-center gap-3 text-slate-600 hover:text-brand-700 transition-colors">
-            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="mail" class="w-5 h-5"></i></span>
-            <span class="font-medium">contacto@hechodigital.com</span>
-          </a>
-          <div class="flex items-center gap-3 text-slate-600">
-            <span class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
-            <span class="font-medium">La Plata, Buenos Aires</span>
+          <div class="flex items-center gap-3 text-slate-600 dark:text-slate-300">
+            <span class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/15 border border-brand-100 dark:border-brand-500/25 flex items-center justify-center text-brand-600 dark:text-brand-300"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+            <span class="font-medium" data-i18n="contact.loc">La Plata, Buenos Aires</span>
           </div>
         </div>
       </div>
 
-      <form class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm" onsubmit="return enviar(event)">
+      <form class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm" onsubmit="return enviar(event)">
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label class="block text-sm font-medium text-slate-600 mb-1.5">Nombre</label>
-            <input id="f-nombre" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Tu nombre">
+            <label class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="contact.name">Nombre</label>
+            <input id="f-nombre" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm" placeholder="Tu nombre" data-i18n-ph="contact.namePh">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-600 mb-1.5">Negocio</label>
-            <input id="f-negocio" type="text" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Nombre del negocio">
+            <label class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="contact.biz">Negocio</label>
+            <input id="f-negocio" type="text" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm" placeholder="Nombre del negocio" data-i18n-ph="contact.bizPh">
           </div>
         </div>
         <div class="mb-4">
-          <label class="block text-sm font-medium text-slate-600 mb-1.5">Email o WhatsApp</label>
-          <input id="f-contacto" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm" placeholder="Cómo te contactamos">
+          <label class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="contact.ct">Email o WhatsApp</label>
+          <input id="f-contacto" type="text" required class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm" placeholder="Cómo te contactamos" data-i18n-ph="contact.ctPh">
         </div>
         <div class="mb-5">
-          <label class="block text-sm font-medium text-slate-600 mb-1.5">Contanos qué necesitás</label>
-          <textarea id="f-mensaje" rows="4" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm resize-none" placeholder="Una web, una app, automatizar algo..."></textarea>
+          <label class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="contact.msg">Contanos qué necesitás</label>
+          <textarea id="f-mensaje" rows="4" class="input-field w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm resize-none" placeholder="Una web, una app, automatizar algo..." data-i18n-ph="contact.msgPh"></textarea>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors shadow-md shadow-brand-600/25 flex items-center justify-center gap-2">
-          Enviar consulta <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-i18n="contact.send">Enviar consulta</span> <i data-lucide="send" class="w-4 h-4"></i>
         </button>
-        <p class="text-[11px] text-slate-400 text-center mt-3">Te respondemos dentro de las 24 hs hábiles.</p>
+        <p class="text-[11px] text-slate-400 dark:text-slate-500 text-center mt-3" data-i18n="contact.note">Te respondemos dentro de las 24 hs hábiles.</p>
       </form>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-10 px-6 border-t border-slate-200/70">
+  <footer class="py-10 px-6 border-t border-slate-200/70 dark:border-slate-800">
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="text-center md:text-left">
-        <p class="flex items-center gap-2 justify-center md:justify-start font-extrabold text-slate-900">
-          <span class="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><i data-lucide="zap" class="w-3.5 h-3.5"></i></span>
-          Hecho <span class="grad-text">Digital</span>
+        <p class="flex items-center gap-2 justify-center md:justify-start font-extrabold text-slate-900 dark:text-white">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MTUuNjA4IDEwMCIgd2lkdGg9IjQxNS42MDgiIGhlaWdodD0iMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRvc2J5dGUiPjxwYXRoIGZpbGw9IiMyMzQwYzciIGQ9Ik0wIDEzLjEyQzAgNy41MyA0LjUzIDMgMTAuMTIgM0wzMy44OCAzQzM5LjQ3IDMgNDQgNy41MyA0NCAxMy4xMkw0NCAxNC44OEM0NCAyMC40NyAzOS40NyAyNSAzMy44OCAyNUwyNi44NCAyNUMyNC4xNyAyNSAyMiAyNy4xNyAyMiAyOS44NEwyMiAzNS43OEMyMiA0MS4zNyAxNy40NyA0NS45IDExLjg4IDQ1LjlMMTAuMTIgNDUuOUM0LjUzIDQ1LjkgMCA0MS4zNyAwIDM1Ljc4eiIvPjxwYXRoIGZpbGw9IiMxMzFiM2EiIGQ9Ik0wIDU4LjIyQzAgNTIuNjMgNC41MyA0OC4xIDEwLjEyIDQ4LjFMMzMuODggNDguMUMzOS40NyA0OC4xIDQ0IDUyLjYzIDQ0IDU4LjIyTDQ0IDgwLjg4QzQ0IDg2LjQ3IDM5LjQ3IDkxIDMzLjg4IDkxTDMyLjEyIDkxQzI2LjUzIDkxIDIyIDg2LjQ3IDIyIDgwLjg4TDIyIDczLjg0QzIyIDcxLjE3IDE5LjgzIDY5IDE3LjE2IDY5TDEwLjEyIDY5QzQuNTMgNjkgMCA2NC40NyAwIDU4Ljg4eiIvPjxwYXRoIGZpbGw9IiMxMzFiM2EiIGQ9Ik04Ni4xMSA3Mi42OVE3OC40MSA3Mi42OSA3My4zNyA2OS4xN1E2OC4zMyA2NS42NCA2NS44NSA1OS43NVE2My4zNiA1My44NiA2My4zNiA0Ni42OFE2My4zNiAzOS4wOSA2Ni4wNSAzMy4xOVE2OC43NCAyNy4yOCA3NC4wMiAyMy45MVE3OS4zIDIwLjU0IDg3LjEzIDIwLjU0UTg5Ljg4IDIwLjU0IDkyLjUgMjEuMTVROTUuMTIgMjEuNzUgOTcuNCAyMi45NVE5OS42OSAyNC4xNSAxMDEuMjYgMjYuMDdWNC4wN0gxMTQuNzJWNzJIMTAxLjY0TDEwMS40OSA2Ni4zMlE5OS43MSA2OC41MSA5Ny4zIDY5LjkxUTk0Ljg5IDcxLjMxIDkyLjA2IDcyUTg5LjI0IDcyLjY5IDg2LjExIDcyLjY5Wk04OC44MiA2MC41NFE5My4xNiA2MC41NCA5NS44OSA1OC41NVE5OC42MyA1Ni41NiA5OS45NiA1My4zN1ExMDEuMyA1MC4xNyAxMDEuMyA0Ni41OFExMDEuMyA0Mi44NSA5OS45OCAzOS43M1E5OC42NyAzNi42MSA5NS45MyAzNC43UTkzLjIgMzIuNzkgODguODQgMzIuNzlRODQuMzUgMzIuNzkgODEuNyAzNC44M1E3OS4wNSAzNi44NiA3Ny45IDQwLjFRNzYuNzYgNDMuMzMgNzYuNzYgNDYuOTRRNzYuNzYgNDkuNjMgNzcuNCA1Mi4wOFE3OC4wNSA1NC41MyA3OS40OCA1Ni40NFE4MC45MSA1OC4zNSA4My4yMSA1OS40NFE4NS41MiA2MC41NCA4OC44MiA2MC41NFogTTE0NS41NiA3Mi42OVExMzcuODggNzIuNjkgMTMyLjEyIDY5LjU4UTEyNi4zNyA2Ni40NyAxMjMuMTkgNjAuNjRRMTIwIDU0LjgyIDEyMCA0Ni44MVExMjAgMzguNjUgMTIzLjI0IDMyLjc4UTEyNi40NyAyNi45MiAxMzIuMTkgMjMuNzNRMTM3LjkxIDIwLjU0IDE0NS40NiAyMC41NFExNTMuMDggMjAuNTQgMTU4Ljc2IDIzLjc5UTE2NC40MyAyNy4wMyAxNjcuNTkgMzIuOTNRMTcwLjc1IDM4LjgyIDE3MC43NSA0Ni45OFExNzAuNzUgNTQuOTMgMTY3LjY1IDYwLjczUTE2NC41NiA2Ni41MyAxNTguOTIgNjkuNjFRMTUzLjI3IDcyLjY5IDE0NS41NiA3Mi42OVpNMTQ1LjM4IDYwLjM3UTE0OS44IDYwLjM3IDE1Mi40NyA1OC40NFExNTUuMTQgNTYuNTIgMTU2LjMzIDUzLjQyUTE1Ny41MiA1MC4zMiAxNTcuNTIgNDYuODdRMTU3LjUyIDQzLjQxIDE1Ni4zMyA0MC4yUTE1NS4xNCAzNyAxNTIuNSAzNC45NlExNDkuODYgMzIuOTMgMTQ1LjM4IDMyLjkzUTE0MSAzMi45MyAxMzguMzEgMzQuOTZRMTM1LjYxIDM3IDEzNC40MiA0MC4xOFExMzMuMjMgNDMuMzUgMTMzLjIzIDQ2Ljg3UTEzMy4yMyA1MC4zOCAxMzQuNDUgNTMuNDhRMTM1LjY3IDU2LjU4IDEzOC4zNCA1OC40N1ExNDEgNjAuMzcgMTQ1LjM4IDYwLjM3WiBNMTk1Ljg4IDcyLjY5UTE5Mi4yNSA3Mi42OSAxODguNTQgNzEuOVExODQuODQgNzEuMTIgMTgxLjY0IDY5LjI1UTE3OC40NCA2Ny4zOSAxNzYuMjYgNjQuMThRMTc0LjA3IDYwLjk2IDE3My4zOCA1Ni4xNEgxODYuOTlRMTg3LjYgNTcuOTMgMTg5LjA3IDU5LjE0UTE5MC41NCA2MC4zNSAxOTIuNTMgNjAuOTNRMTk0LjUyIDYxLjUyIDE5Ni41NSA2MS41MlExOTcuODYgNjEuNTIgMTk5LjIxIDYxLjMyUTIwMC41NiA2MS4xMyAyMDEuNzIgNjAuNTlRMjAyLjg3IDYwLjA0IDIwMy41NSA1OS4xMlEyMDQuMjMgNTguMiAyMDQuMjMgNTYuNzZRMjA0LjIzIDU1LjMgMjAzLjQgNTQuNDVRMjAyLjU2IDUzLjYxIDIwMS4xMSA1My4wOFExOTkuNjYgNTIuNTUgMTk3LjY4IDUyLjE3UTE5NS42MSA1MS42MyAxOTMuNDEgNTEuMjVRMTkxLjIxIDUwLjg4IDE4OS4wOCA1MC4zOFExODUuNDUgNDkuNDggMTgyLjE5IDQ3Ljg5UTE3OC45MiA0Ni4zMSAxNzYuODkgNDMuNDNRMTc0Ljg1IDQwLjU1IDE3NC44NSAzNS43OVExNzQuODUgMzEuNjQgMTc2LjYgMjguNzNRMTc4LjM1IDI1LjgyIDE4MS4zMiAyNC4wMlExODQuMyAyMi4yMSAxODcuOTggMjEuMzhRMTkxLjY1IDIwLjU0IDE5NS40NiAyMC41NFEyMDAuNjggMjAuNTQgMjA1LjA3IDIyLjIxUTIwOS40NSAyMy44OCAyMTIuMzYgMjcuNFEyMTUuMjcgMzAuOTEgMjE1LjkyIDM2LjQ4SDIwMy4wNFEyMDIuNjYgMzQuMzMgMjAwLjQ2IDMzLjAyUTE5OC4yNiAzMS43MiAxOTQuOTggMzEuNzJRMTkzLjc5IDMxLjcyIDE5Mi41MyAzMS45M1ExOTEuMjcgMzIuMTQgMTkwLjIgMzIuNjJRMTg5LjE0IDMzLjEgMTg4LjQ4IDMzLjk1UTE4Ny44MSAzNC43OSAxODcuODEgMzYuMDZRMTg3LjgxIDM3LjEzIDE4OC40MyAzOC4wM1ExODkuMDQgMzguOTIgMTkwLjI4IDM5LjUyUTE5MS41MiA0MC4xMyAxOTMuMjUgNDAuNTNRMTk2LjMyIDQxLjIgMTk5LjY2IDQxLjg0UTIwMyA0Mi40NyAyMDUuNjUgNDMuMThRMjA4Ljc4IDQzLjk3IDIxMS40NSA0NS40N1EyMTQuMTIgNDYuOTYgMjE1Ljc2IDQ5LjU5UTIxNy40IDUyLjIyIDIxNy40IDU2LjQ5UTIxNy40IDYxLjIzIDIxNS40OCA2NC4zN1EyMTMuNTYgNjcuNTEgMjEwLjM4IDY5LjMxUTIwNy4yMSA3MS4xMiAyMDMuNCA3MS45UTE5OS42IDcyLjY5IDE5NS44OCA3Mi42OVogTTI1MC43NSA3Mi42OVEyNDguMjggNzIuNjkgMjQ1LjU1IDcyLjIyUTI0Mi44MiA3MS43NSAyNDAuMTggNzAuMzZRMjM3LjU0IDY4Ljk3IDIzNS4yNCA2Ni4zN0wyMzUuMDggNzJIMjIxLjk1VjQuMDdIMjM1LjQxVjI3LjMyUTIzOC4zMSAyMy44OCAyNDIuNTYgMjIuMjFRMjQ2LjgyIDIwLjU0IDI1MS40MiAyMC41NFEyNTguODcgMjAuNTQgMjYzLjY4IDIzLjk1UTI2OC40OSAyNy4zNiAyNzAuODQgMzMuMjNRMjczLjIgMzkuMDkgMjczLjIgNDYuNjJRMjczLjIgNTQuMDUgMjcwLjc5IDU5Ljk1UTI2OC4zOCA2NS44NiAyNjMuNDMgNjkuMjdRMjU4LjQ5IDcyLjY5IDI1MC43NSA3Mi42OVpNMjQ3Ljg5IDYwLjcxUTI1Mi41NCA2MC43MSAyNTUuMTQgNTguNlEyNTcuNzQgNTYuNDkgMjU4LjgzIDUzLjE4UTI1OS45MSA0OS44OCAyNTkuOTEgNDYuMzVRMjU5LjkxIDQyLjc4IDI1OC43NCAzOS42OFEyNTcuNTcgMzYuNTggMjU0LjkzIDM0LjY4UTI1Mi4yOSAzMi43OSAyNDcuODcgMzIuNzlRMjQzLjggMzIuNzkgMjQwLjk5IDM0Ljc3UTIzOC4xOCAzNi43NSAyMzYuNzYgMzkuOTVRMjM1LjMzIDQzLjE0IDIzNS4zMyA0Ni43M1EyMzUuMzMgNTAuMzYgMjM2LjYzIDUzLjU4UTIzNy45MyA1Ni43OSAyNDAuNzEgNTguNzVRMjQzLjQ5IDYwLjcxIDI0Ny44OSA2MC43MVogTTMwMC42NSA5NS4zNVEyOTQuOTUgOTUuMzUgMjg5LjQyIDkzLjhRMjgzLjg5IDkyLjI2IDI3OSA4OC42M0wyODMuNTMgNzcuODJRMjg2LjU4IDgwLjEgMjkwLjc4IDgxLjYzUTI5NC45OSA4My4xNiAzMDAuMSA4My4xNlEzMDcuNTYgODMuMTYgMzEwLjY3IDc5LjU3UTMxMy43NyA3NS45OSAzMTMuNzcgNjkuNVY2Ni44NVEzMTIuMSA2OC45OSAzMDkuNjYgNzAuMjlRMzA3LjIyIDcxLjYgMzA0LjQ4IDcyLjE4UTMwMS43NSA3Mi43NyAyOTguOTYgNzIuNzdRMjkxLjY1IDcyLjc3IDI4Ny4yNCA2OS43MVEyODIuODQgNjYuNjQgMjgwLjg3IDYxLjMxUTI3OC45IDU1Ljk3IDI3OC45IDQ5LjE3VjIxLjQxSDI5Mi4zNlY0Ni40M1EyOTIuMzYgNDguODQgMjkyLjY4IDUxLjM1UTI5Mi45OSA1My44NiAyOTMuOTkgNTUuOTZRMjk0Ljk5IDU4LjA2IDI5Ny4wNiA1OS4zNFEyOTkuMTQgNjAuNjEgMzAyLjY1IDYwLjYxUTMwNy4yNiA2MC42MSAzMDkuNjIgNTguMzZRMzExLjk4IDU2LjEgMzEyLjgxIDUyLjYzUTMxMy42MyA0OS4xNSAzMTMuNjMgNDUuNDFWMjEuNDFIMzI3LjA5VjY0Ljc0UTMyNy4wOSA3MS42NSAzMjUuNzggNzcuMjlRMzI0LjQ2IDgyLjkyIDMyMS40NCA4Ni45NlEzMTguNDEgOTAuOTkgMzEzLjMyIDkzLjE3UTMwOC4yNCA5NS4zNSAzMDAuNjUgOTUuMzVaIE0zNTYuMzcgNzJRMzUwLjA0IDcyIDM0NS45OCA3MC40NFEzNDEuOTMgNjguODkgMzM5Ljk3IDY1LjIxUTMzOC4wMiA2MS41NCAzMzguMDIgNTUuMVYzMy4zOUgzMzAuNTFWMjEuNDFIMzM4LjAyVjcuODNIMzUxLjQ4VjIxLjQxSDM2Mi40OFYzMy4zOUgzNTEuNDhWNTMuMlEzNTEuNDggNTYuMzcgMzUyLjYgNTguMTdRMzUzLjcyIDU5Ljk2IDM1Ny44MSA1OS45NkgzNjIuMDJWNzJaIE0zODkuMTUgNzIuNjlRMzgxLjI1IDcyLjY5IDM3NS42NiA2OS40OVEzNzAuMDYgNjYuMyAzNjcuMDkgNjAuNVEzNjQuMTMgNTQuNyAzNjQuMTMgNDYuOTJRMzY0LjEzIDM5LjExIDM2Ny4xOCAzMy4xOVEzNzAuMjMgMjcuMjYgMzc1Ljg2IDIzLjlRMzgxLjQ4IDIwLjU0IDM4OS4yMiAyMC41NFEzOTQuOTQgMjAuNTQgMzk5LjMgMjIuNDhRNDAzLjY2IDI0LjQyIDQwNi42OCAyNy44OFE0MDkuNjkgMzEuMzMgNDExLjIgMzUuODhRNDEyLjcgNDAuNDQgNDEyLjYzIDQ1LjdRNDEyLjU5IDQ3LjAyIDQxMi40OCA0OC4yNlE0MTIuMzggNDkuNSA0MTIuMTEgNTAuODJIMzc3LjUxUTM3Ny43OCA1My42OCAzNzkuMTEgNTYuMDhRMzgwLjQ1IDU4LjQ4IDM4Mi44OSA1OS44OFEzODUuMzIgNjEuMjkgMzg4Ljk5IDYxLjI5UTM5MS4zNyA2MS4yOSAzOTMuNCA2MC43MlEzOTUuNDIgNjAuMTUgMzk2Ljg4IDU5LjAyUTM5OC4zNCA1Ny44OSAzOTguODYgNTYuMzNINDEyLjE3UTQxMC45IDYyLjA0IDQwNy40NyA2NS42N1E0MDQuMDQgNjkuMzEgMzk5LjI1IDcxUTM5NC40NiA3Mi42OSAzODkuMTUgNzIuNjlaTTM5OS43MiA0MS4zNlEzOTkuNjkgMzguNzYgMzk4LjQ3IDM2LjUxUTM5Ny4yNSAzNC4yNSAzOTQuODggMzIuODlRMzkyLjUxIDMxLjUzIDM4OC45MyAzMS41M1EzODUuMjcgMzEuNTMgMzgyLjgzIDMyLjk3UTM4MC4zOSAzNC40MSAzNzkuMTUgMzYuNjZRMzc3LjkxIDM4LjkyIDM3Ny43NiA0MS4zNloiLz48L3N2Zz4=" alt="Dosbyte" class="h-8 w-auto dark:hidden"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MTUuNjA4IDEwMCIgd2lkdGg9IjQxNS42MDgiIGhlaWdodD0iMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRvc2J5dGUiPjxwYXRoIGZpbGw9IiNkY2UzNWIiIGQ9Ik0wIDEzLjEyQzAgNy41MyA0LjUzIDMgMTAuMTIgM0wzMy44OCAzQzM5LjQ3IDMgNDQgNy41MyA0NCAxMy4xMkw0NCAxNC44OEM0NCAyMC40NyAzOS40NyAyNSAzMy44OCAyNUwyNi44NCAyNUMyNC4xNyAyNSAyMiAyNy4xNyAyMiAyOS44NEwyMiAzNS43OEMyMiA0MS4zNyAxNy40NyA0NS45IDExLjg4IDQ1LjlMMTAuMTIgNDUuOUM0LjUzIDQ1LjkgMCA0MS4zNyAwIDM1Ljc4eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0wIDU4LjIyQzAgNTIuNjMgNC41MyA0OC4xIDEwLjEyIDQ4LjFMMzMuODggNDguMUMzOS40NyA0OC4xIDQ0IDUyLjYzIDQ0IDU4LjIyTDQ0IDgwLjg4QzQ0IDg2LjQ3IDM5LjQ3IDkxIDMzLjg4IDkxTDMyLjEyIDkxQzI2LjUzIDkxIDIyIDg2LjQ3IDIyIDgwLjg4TDIyIDczLjg0QzIyIDcxLjE3IDE5LjgzIDY5IDE3LjE2IDY5TDEwLjEyIDY5QzQuNTMgNjkgMCA2NC40NyAwIDU4Ljg4eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik04Ni4xMSA3Mi42OVE3OC40MSA3Mi42OSA3My4zNyA2OS4xN1E2OC4zMyA2NS42NCA2NS44NSA1OS43NVE2My4zNiA1My44NiA2My4zNiA0Ni42OFE2My4zNiAzOS4wOSA2Ni4wNSAzMy4xOVE2OC43NCAyNy4yOCA3NC4wMiAyMy45MVE3OS4zIDIwLjU0IDg3LjEzIDIwLjU0UTg5Ljg4IDIwLjU0IDkyLjUgMjEuMTVROTUuMTIgMjEuNzUgOTcuNCAyMi45NVE5OS42OSAyNC4xNSAxMDEuMjYgMjYuMDdWNC4wN0gxMTQuNzJWNzJIMTAxLjY0TDEwMS40OSA2Ni4zMlE5OS43MSA2OC41MSA5Ny4zIDY5LjkxUTk0Ljg5IDcxLjMxIDkyLjA2IDcyUTg5LjI0IDcyLjY5IDg2LjExIDcyLjY5Wk04OC44MiA2MC41NFE5My4xNiA2MC41NCA5NS44OSA1OC41NVE5OC42MyA1Ni41NiA5OS45NiA1My4zN1ExMDEuMyA1MC4xNyAxMDEuMyA0Ni41OFExMDEuMyA0Mi44NSA5OS45OCAzOS43M1E5OC42NyAzNi42MSA5NS45MyAzNC43UTkzLjIgMzIuNzkgODguODQgMzIuNzlRODQuMzUgMzIuNzkgODEuNyAzNC44M1E3OS4wNSAzNi44NiA3Ny45IDQwLjFRNzYuNzYgNDMuMzMgNzYuNzYgNDYuOTRRNzYuNzYgNDkuNjMgNzcuNCA1Mi4wOFE3OC4wNSA1NC41MyA3OS40OCA1Ni40NFE4MC45MSA1OC4zNSA4My4yMSA1OS40NFE4NS41MiA2MC41NCA4OC44MiA2MC41NFogTTE0NS41NiA3Mi42OVExMzcuODggNzIuNjkgMTMyLjEyIDY5LjU4UTEyNi4zNyA2Ni40NyAxMjMuMTkgNjAuNjRRMTIwIDU0LjgyIDEyMCA0Ni44MVExMjAgMzguNjUgMTIzLjI0IDMyLjc4UTEyNi40NyAyNi45MiAxMzIuMTkgMjMuNzNRMTM3LjkxIDIwLjU0IDE0NS40NiAyMC41NFExNTMuMDggMjAuNTQgMTU4Ljc2IDIzLjc5UTE2NC40MyAyNy4wMyAxNjcuNTkgMzIuOTNRMTcwLjc1IDM4LjgyIDE3MC43NSA0Ni45OFExNzAuNzUgNTQuOTMgMTY3LjY1IDYwLjczUTE2NC41NiA2Ni41MyAxNTguOTIgNjkuNjFRMTUzLjI3IDcyLjY5IDE0NS41NiA3Mi42OVpNMTQ1LjM4IDYwLjM3UTE0OS44IDYwLjM3IDE1Mi40NyA1OC40NFExNTUuMTQgNTYuNTIgMTU2LjMzIDUzLjQyUTE1Ny41MiA1MC4zMiAxNTcuNTIgNDYuODdRMTU3LjUyIDQzLjQxIDE1Ni4zMyA0MC4yUTE1NS4xNCAzNyAxNTIuNSAzNC45NlExNDkuODYgMzIuOTMgMTQ1LjM4IDMyLjkzUTE0MSAzMi45MyAxMzguMzEgMzQuOTZRMTM1LjYxIDM3IDEzNC40MiA0MC4xOFExMzMuMjMgNDMuMzUgMTMzLjIzIDQ2Ljg3UTEzMy4yMyA1MC4zOCAxMzQuNDUgNTMuNDhRMTM1LjY3IDU2LjU4IDEzOC4zNCA1OC40N1ExNDEgNjAuMzcgMTQ1LjM4IDYwLjM3WiBNMTk1Ljg4IDcyLjY5UTE5Mi4yNSA3Mi42OSAxODguNTQgNzEuOVExODQuODQgNzEuMTIgMTgxLjY0IDY5LjI1UTE3OC40NCA2Ny4zOSAxNzYuMjYgNjQuMThRMTc0LjA3IDYwLjk2IDE3My4zOCA1Ni4xNEgxODYuOTlRMTg3LjYgNTcuOTMgMTg5LjA3IDU5LjE0UTE5MC41NCA2MC4zNSAxOTIuNTMgNjAuOTNRMTk0LjUyIDYxLjUyIDE5Ni41NSA2MS41MlExOTcuODYgNjEuNTIgMTk5LjIxIDYxLjMyUTIwMC41NiA2MS4xMyAyMDEuNzIgNjAuNTlRMjAyLjg3IDYwLjA0IDIwMy41NSA1OS4xMlEyMDQuMjMgNTguMiAyMDQuMjMgNTYuNzZRMjA0LjIzIDU1LjMgMjAzLjQgNTQuNDVRMjAyLjU2IDUzLjYxIDIwMS4xMSA1My4wOFExOTkuNjYgNTIuNTUgMTk3LjY4IDUyLjE3UTE5NS42MSA1MS42MyAxOTMuNDEgNTEuMjVRMTkxLjIxIDUwLjg4IDE4OS4wOCA1MC4zOFExODUuNDUgNDkuNDggMTgyLjE5IDQ3Ljg5UTE3OC45MiA0Ni4zMSAxNzYuODkgNDMuNDNRMTc0Ljg1IDQwLjU1IDE3NC44NSAzNS43OVExNzQuODUgMzEuNjQgMTc2LjYgMjguNzNRMTc4LjM1IDI1LjgyIDE4MS4zMiAyNC4wMlExODQuMyAyMi4yMSAxODcuOTggMjEuMzhRMTkxLjY1IDIwLjU0IDE5NS40NiAyMC41NFEyMDAuNjggMjAuNTQgMjA1LjA3IDIyLjIxUTIwOS40NSAyMy44OCAyMTIuMzYgMjcuNFEyMTUuMjcgMzAuOTEgMjE1LjkyIDM2LjQ4SDIwMy4wNFEyMDIuNjYgMzQuMzMgMjAwLjQ2IDMzLjAyUTE5OC4yNiAzMS43MiAxOTQuOTggMzEuNzJRMTkzLjc5IDMxLjcyIDE5Mi41MyAzMS45M1ExOTEuMjcgMzIuMTQgMTkwLjIgMzIuNjJRMTg5LjE0IDMzLjEgMTg4LjQ4IDMzLjk1UTE4Ny44MSAzNC43OSAxODcuODEgMzYuMDZRMTg3LjgxIDM3LjEzIDE4OC40MyAzOC4wM1ExODkuMDQgMzguOTIgMTkwLjI4IDM5LjUyUTE5MS41MiA0MC4xMyAxOTMuMjUgNDAuNTNRMTk2LjMyIDQxLjIgMTk5LjY2IDQxLjg0UTIwMyA0Mi40NyAyMDUuNjUgNDMuMThRMjA4Ljc4IDQzLjk3IDIxMS40NSA0NS40N1EyMTQuMTIgNDYuOTYgMjE1Ljc2IDQ5LjU5UTIxNy40IDUyLjIyIDIxNy40IDU2LjQ5UTIxNy40IDYxLjIzIDIxNS40OCA2NC4zN1EyMTMuNTYgNjcuNTEgMjEwLjM4IDY5LjMxUTIwNy4yMSA3MS4xMiAyMDMuNCA3MS45UTE5OS42IDcyLjY5IDE5NS44OCA3Mi42OVogTTI1MC43NSA3Mi42OVEyNDguMjggNzIuNjkgMjQ1LjU1IDcyLjIyUTI0Mi44MiA3MS43NSAyNDAuMTggNzAuMzZRMjM3LjU0IDY4Ljk3IDIzNS4yNCA2Ni4zN0wyMzUuMDggNzJIMjIxLjk1VjQuMDdIMjM1LjQxVjI3LjMyUTIzOC4zMSAyMy44OCAyNDIuNTYgMjIuMjFRMjQ2LjgyIDIwLjU0IDI1MS40MiAyMC41NFEyNTguODcgMjAuNTQgMjYzLjY4IDIzLjk1UTI2OC40OSAyNy4zNiAyNzAuODQgMzMuMjNRMjczLjIgMzkuMDkgMjczLjIgNDYuNjJRMjczLjIgNTQuMDUgMjcwLjc5IDU5Ljk1UTI2OC4zOCA2NS44NiAyNjMuNDMgNjkuMjdRMjU4LjQ5IDcyLjY5IDI1MC43NSA3Mi42OVpNMjQ3Ljg5IDYwLjcxUTI1Mi41NCA2MC43MSAyNTUuMTQgNTguNlEyNTcuNzQgNTYuNDkgMjU4LjgzIDUzLjE4UTI1OS45MSA0OS44OCAyNTkuOTEgNDYuMzVRMjU5LjkxIDQyLjc4IDI1OC43NCAzOS42OFEyNTcuNTcgMzYuNTggMjU0LjkzIDM0LjY4UTI1Mi4yOSAzMi43OSAyNDcuODcgMzIuNzlRMjQzLjggMzIuNzkgMjQwLjk5IDM0Ljc3UTIzOC4xOCAzNi43NSAyMzYuNzYgMzkuOTVRMjM1LjMzIDQzLjE0IDIzNS4zMyA0Ni43M1EyMzUuMzMgNTAuMzYgMjM2LjYzIDUzLjU4UTIzNy45MyA1Ni43OSAyNDAuNzEgNTguNzVRMjQzLjQ5IDYwLjcxIDI0Ny44OSA2MC43MVogTTMwMC42NSA5NS4zNVEyOTQuOTUgOTUuMzUgMjg5LjQyIDkzLjhRMjgzLjg5IDkyLjI2IDI3OSA4OC42M0wyODMuNTMgNzcuODJRMjg2LjU4IDgwLjEgMjkwLjc4IDgxLjYzUTI5NC45OSA4My4xNiAzMDAuMSA4My4xNlEzMDcuNTYgODMuMTYgMzEwLjY3IDc5LjU3UTMxMy43NyA3NS45OSAzMTMuNzcgNjkuNVY2Ni44NVEzMTIuMSA2OC45OSAzMDkuNjYgNzAuMjlRMzA3LjIyIDcxLjYgMzA0LjQ4IDcyLjE4UTMwMS43NSA3Mi43NyAyOTguOTYgNzIuNzdRMjkxLjY1IDcyLjc3IDI4Ny4yNCA2OS43MVEyODIuODQgNjYuNjQgMjgwLjg3IDYxLjMxUTI3OC45IDU1Ljk3IDI3OC45IDQ5LjE3VjIxLjQxSDI5Mi4zNlY0Ni40M1EyOTIuMzYgNDguODQgMjkyLjY4IDUxLjM1UTI5Mi45OSA1My44NiAyOTMuOTkgNTUuOTZRMjk0Ljk5IDU4LjA2IDI5Ny4wNiA1OS4zNFEyOTkuMTQgNjAuNjEgMzAyLjY1IDYwLjYxUTMwNy4yNiA2MC42MSAzMDkuNjIgNTguMzZRMzExLjk4IDU2LjEgMzEyLjgxIDUyLjYzUTMxMy42MyA0OS4xNSAzMTMuNjMgNDUuNDFWMjEuNDFIMzI3LjA5VjY0Ljc0UTMyNy4wOSA3MS42NSAzMjUuNzggNzcuMjlRMzI0LjQ2IDgyLjkyIDMyMS40NCA4Ni45NlEzMTguNDEgOTAuOTkgMzEzLjMyIDkzLjE3UTMwOC4yNCA5NS4zNSAzMDAuNjUgOTUuMzVaIE0zNTYuMzcgNzJRMzUwLjA0IDcyIDM0NS45OCA3MC40NFEzNDEuOTMgNjguODkgMzM5Ljk3IDY1LjIxUTMzOC4wMiA2MS41NCAzMzguMDIgNTUuMVYzMy4zOUgzMzAuNTFWMjEuNDFIMzM4LjAyVjcuODNIMzUxLjQ4VjIxLjQxSDM2Mi40OFYzMy4zOUgzNTEuNDhWNTMuMlEzNTEuNDggNTYuMzcgMzUyLjYgNTguMTdRMzUzLjcyIDU5Ljk2IDM1Ny44MSA1OS45NkgzNjIuMDJWNzJaIE0zODkuMTUgNzIuNjlRMzgxLjI1IDcyLjY5IDM3NS42NiA2OS40OVEzNzAuMDYgNjYuMyAzNjcuMDkgNjAuNVEzNjQuMTMgNTQuNyAzNjQuMTMgNDYuOTJRMzY0LjEzIDM5LjExIDM2Ny4xOCAzMy4xOVEzNzAuMjMgMjcuMjYgMzc1Ljg2IDIzLjlRMzgxLjQ4IDIwLjU0IDM4OS4yMiAyMC41NFEzOTQuOTQgMjAuNTQgMzk5LjMgMjIuNDhRNDAzLjY2IDI0LjQyIDQwNi42OCAyNy44OFE0MDkuNjkgMzEuMzMgNDExLjIgMzUuODhRNDEyLjcgNDAuNDQgNDEyLjYzIDQ1LjdRNDEyLjU5IDQ3LjAyIDQxMi40OCA0OC4yNlE0MTIuMzggNDkuNSA0MTIuMTEgNTAuODJIMzc3LjUxUTM3Ny43OCA1My42OCAzNzkuMTEgNTYuMDhRMzgwLjQ1IDU4LjQ4IDM4Mi44OSA1OS44OFEzODUuMzIgNjEuMjkgMzg4Ljk5IDYxLjI5UTM5MS4zNyA2MS4yOSAzOTMuNCA2MC43MlEzOTUuNDIgNjAuMTUgMzk2Ljg4IDU5LjAyUTM5OC4zNCA1Ny44OSAzOTguODYgNTYuMzNINDEyLjE3UTQxMC45IDYyLjA0IDQwNy40NyA2NS42N1E0MDQuMDQgNjkuMzEgMzk5LjI1IDcxUTM5NC40NiA3Mi42OSAzODkuMTUgNzIuNjlaTTM5OS43MiA0MS4zNlEzOTkuNjkgMzguNzYgMzk4LjQ3IDM2LjUxUTM5Ny4yNSAzNC4yNSAzOTQuODggMzIuODlRMzkyLjUxIDMxLjUzIDM4OC45MyAzMS41M1EzODUuMjcgMzEuNTMgMzgyLjgzIDMyLjk3UTM4MC4zOSAzNC40MSAzNzkuMTUgMzYuNjZRMzc3LjkxIDM4LjkyIDM3Ny43NiA0MS4zNloiLz48L3N2Zz4=" alt="Dosbyte" class="h-8 w-auto hidden dark:block">
+         
         </p>
-        <p class="text-xs text-slate-400 mt-1">Soluciones tecnológicas para negocios que quieren crecer · La Plata</p>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1" data-i18n="footer.tag">Soluciones tecnológicas para negocios que quieren crecer · La Plata</p>
       </div>
-      <div class="flex gap-6 text-sm text-slate-400">
-        <a href="#servicios" class="hover:text-slate-900 transition-colors">Servicios</a>
-        <a href="#proyectos" class="hover:text-slate-900 transition-colors">Trabajos</a>
-        <a href="#precios" class="hover:text-slate-900 transition-colors">Precios</a>
-        <a href="#contacto" class="hover:text-slate-900 transition-colors">Contacto</a>
+      <div class="flex gap-6 text-sm text-slate-400 dark:text-slate-500">
+        <a href="#servicios" data-i18n="footer.serv" class="hover:text-slate-900 dark:hover:text-white transition-colors">Servicios</a>
+        <a href="#proyectos" data-i18n="footer.work" class="hover:text-slate-900 dark:hover:text-white transition-colors">Trabajos</a>
+        <a href="#precios" data-i18n="footer.price" class="hover:text-slate-900 dark:hover:text-white transition-colors">Precios</a>
+        <a href="#contacto" data-i18n="footer.contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contacto</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // ===== Diccionario EN (ES es el texto por defecto en el HTML) =====
+    const EN = {
+      'nav.serv':'Services','nav.proc':'How we work','nav.work':'Work','nav.price':'Pricing','nav.guia':'What do you need?','nav.cta':"Let's talk",
+      'hero.eyebrow':'Tech studio · La Plata',
+      'pz.biz':'Your business','pz.prod':'Products','pz.hor':'Hours','pz.con':'Contact','pz.cat':'Your whole catalog, online','pz.ver':'View products','pz.incl':'Included in your site','pz.d1':'Your own domain','pz.d2':'Professional email','pz.d3':'Contact form','pz.d3s':'Inquiries land in your inbox','pz.pub':'✓ Published at tunegocio.com.ar',
+      'hero.sub':'Websites, apps and automations built to solve what your business still does by hand.',
+      'hero.cta1':'What we do','hero.cta2':'Write to us',
+      'serv.eyebrow':'Services','serv.title':'What can we do for your business?','serv.sub':'Everything you need to make your operation more professional and take repetitive work off your plate.','serv.examples':'Examples:',
+      'serv.1.t':'Your business online','serv.1.d':'A professional website with your catalog, your hours and a WhatsApp button. So when people search for you on Google they find you, not the competition.','serv.1.e':'professional studio site, online catalog, lead-capture landing.',
+      'serv.2.t':'Apps that save you work','serv.2.d':'Internal systems to organize what you handle today in spreadsheets or in your head. Bookings, orders, stock, clients, payments.','serv.2.e':'bookings, order panel, stock control, forms.',
+      'serv.3.t':'Automatic replies','serv.3.d':"An assistant that answers your clients' typical questions 24/7 on WhatsApp or your site. It can also send updates, reminders and newsletters on its own.",'serv.3.e':'FAQ bot, automated emails, newsletters, reminders, scheduling.',
+      'serv.4.t':'Support and maintenance','serv.4.d':"We don't leave you hanging after delivery. Updates, changes, new features. We're here when you need us.",'serv.4.e':'monthly maintenance, ongoing improvements, priority support.',
+      'proc.eyebrow':'How we work','proc.title':'Simple and straightforward',
+      'proc.1.t':'You tell us what you need','proc.1.d':'You write to us, we talk and we really get your business and what you are missing.',
+      'proc.2.t':'We put together a proposal','proc.2.d':'We tell you what we would do, how much it costs and how long it takes. Fixed price, no surprises.',
+      'proc.3.t':'We build it to measure','proc.3.d':'We build it, test it and teach you to use it so you run it yourself.',
+      'work.eyebrow':'Work','work.title':'Our work','work.sub':'Real projects we designed, developed and that are running today.',
+      'work.pc':'Computer','work.mobile':'Phone','work.sites':'Websites','work.systems':'Systems and apps',
+      'price.eyebrow':'Pricing','price.title':'Transparent from day one','price.sub':'Guide prices in dollars, before tax. Every project is quoted to measure, but this is how we start the conversation.',
+      'price.once':'one-time payment','price.from':'depending on the project','price.3.price':'Custom quote','price.popular':'Recommended','price.cta':'Get in touch',
+      'price.1.name':'Basic website','price.1.b1':'Custom design for your business','price.1.b2':'Looks great on phone and desktop','price.1.b3':'WhatsApp button and contact form','price.1.b4':'Domain and email included','price.1.b5':'We publish it, ready for people to find you','price.1.maint':'Maintenance: 7 USD/mo or 60 USD/yr',
+      'price.2.name':'Website + admin panel','price.2.b1':'Everything in the basic website','price.2.b2':'A panel to edit text, photos and prices','price.2.b3':'You manage it without depending on anyone','price.2.b4':'Domain and email included','price.2.b5':'We teach you how to use it','price.2.maint':'Maintenance: 10 USD/mo or 100 USD/yr',
+      'price.3.name':'Custom development','price.3.b1':'Email systems','price.3.b2':'Payment systems','price.3.b3':'Project management','price.3.b4':'Accounting management','price.3.b5':'Stock control','price.3.b6':'And whatever your business needs','price.3.note':'Fixed quote before we start',
+      'price.extras':'Extras you can add separately:','price.extrasList':' your own domain and email · monthly maintenance · online payments. We work it out based on what you need.',
+      'contact.eyebrow':'Contact','contact.title':'Got a project in mind?','contact.sub':"Tell us what you need and we'll put together a concrete proposal. No commitment, no fine print.",'contact.loc':'La Plata, Buenos Aires',
+      'contact.name':'Name','contact.namePh':'Your name','contact.biz':'Business','contact.bizPh':'Business name','contact.ct':'Email or WhatsApp','contact.ctPh':'How we reach you','contact.msg':'Tell us what you need','contact.msgPh':'A website, an app, automating something...','contact.send':'Send inquiry','contact.note':'We reply within 24 business hours.',
+      'footer.tag':'Technology solutions for businesses that want to grow · La Plata',
+      'footer.serv':'Services','footer.work':'Work','footer.price':'Pricing','footer.contact':'Contact',
+      'qn.eyebrow':'What do you need?','qn.title':'Not sure which service you need','qn.sub':'Tell us your situation and we tell you what fits. No jargon, in plain words.',
+      'q1.sit':'"I sell on Instagram and WhatsApp, but I have nowhere to properly show what I do."','q1.det':"We build you a professional website with your catalog, hours and a WhatsApp button. When people search Google they find you, not the competition. It's your shop open 24/7.",'q1.sol':'Your business online',
+      'q2.sit':'"I handle bookings, orders or stock in Excel or jotted anywhere, and it\'s a mess."','q2.det':'We turn that chaos into a system built for how you work: all in one place, searchable, no spreadsheets that break. Use it from your phone or computer.','q2.sol':'A custom app or system',
+      'q3.sit':'"I waste a ton of time answering the same questions over and over."','q3.det':'An assistant that answers the typical questions 24/7, on WhatsApp or your site: hours, prices, availability. You focus on what matters.','q3.sol':'Automatic replies',
+      'q4.sit':'"I already have a website or system, but it\'s abandoned or I don\'t know how to use it."','q4.det':'We take it over, bring it up to date and support you: updates, changes and, above all, making sure you understand how to run it.','q4.sol':'Support and maintenance',
+      'q.cta':"That's me",
+      'qcierre.t':'None of them fit? Write to us anyway.','qcierre.d':"Tell us what's going on and together we'll figure out what makes sense. You don't need to know tech.",'qcierre.cta':"Let's talk about your case",
+      'contact.waBtn':'Message us on WhatsApp','contact.waNote':'We reply straight to your chat. If you prefer, leave your details in the form.'
+    };
+
     const proyectos = [
-      { nombre:'Cumbre RRHH', rubro:'Recursos Humanos', desc:'Web institucional para una consultora de RRHH, con formulario de contacto para captar potenciales clientes.', url:'https://estudio-cumbre-rrhh.netlify.app/', dominio:'estudio-cumbre-rrhh', img:'img/cumbre.jpg', imgMobile:'img/cumbre-m.jpg', tags:['Web','Formulario'] },
-      { nombre:'Graduados FACEI', rubro:'Educación', desc:'Portal para un centro de graduados universitario con estadísticas en vivo, perfiles y testimonios.', url:'https://centro-graduados-facei.netlify.app/', dominio:'centro-graduados-facei', img:'img/facei.jpg', imgMobile:'img/facei-m.jpg', tags:['Portal','Estadísticas'] },
-      { nombre:'Xtra-Klin', rubro:'Limpieza', desc:'Sitio institucional para una empresa de soluciones de limpieza, con sus líneas de producto y contacto comercial.', url:'https://xtra-klin.netlify.app/', dominio:'xtra-klin', img:'img/xtraklin.jpg', imgMobile:'img/xtraklin-m.jpg', tags:['Web','Institucional'] },
-      { nombre:'Sistema de gastos', rubro:'Finanzas · IA', desc:'Registra y ordena gastos por mes: escribís una frase y la inteligencia artificial la categoriza.', dominio:'sistema de gastos', img:'img/gastos.jpg', imgMobile:'img/gastos-m.jpg', tags:['App','IA','Registro mensual'], sistema:true },
-      { nombre:'Prode Pincha', rubro:'Deportes', desc:'Sistema de pronósticos con usuarios, tabla de posiciones y panel para administrar las fechas.', dominio:'prode pincha', img:'img/prode.jpg', imgMobile:'img/prode-m.jpg', tags:['App','Login','Ranking'], sistema:true },
+      { nombre:'Cumbre RRHH', rubro:'Recursos Humanos', rubroEn:'Human Resources', desc:'Web institucional para una consultora de RRHH, con formulario de contacto para captar potenciales clientes.', descEn:'Corporate website for an HR consultancy, with a contact form to capture potential clients.', url:'https://estudio-cumbre-rrhh.netlify.app/', dominio:'estudio-cumbre-rrhh', img:'img/cumbre.jpg', imgMobile:'img/cumbre-m.jpg', tags:['Web','Formulario'], tagsEn:['Web','Form'] },
+      { nombre:'Graduados FACEI', rubro:'Educación', rubroEn:'Education', desc:'Portal para un centro de graduados universitario con estadísticas en vivo, perfiles y testimonios.', descEn:'Portal for a university alumni center with live stats, profiles and testimonials.', url:'https://centro-graduados-facei.netlify.app/', dominio:'centro-graduados-facei', img:'img/facei.jpg', imgMobile:'img/facei-m.jpg', tags:['Portal','Estadísticas'], tagsEn:['Portal','Stats'] },
+      { nombre:'Xtra-Klin', rubro:'Limpieza', rubroEn:'Cleaning', desc:'Sitio institucional para una empresa de soluciones de limpieza, con sus líneas de producto y contacto comercial.', descEn:'Corporate site for a cleaning-solutions company, with its product lines and sales contact.', url:'https://xtra-klin.netlify.app/', dominio:'xtra-klin', img:'img/xtraklin.jpg', imgMobile:'img/xtraklin-m.jpg', tags:['Web','Institucional'], tagsEn:['Web','Corporate'] },
+      { nombre:'Sistema de gastos', rubro:'Finanzas · IA', rubroEn:'Finance · AI', desc:'Registra y ordena gastos por mes: escribís una frase y la inteligencia artificial la categoriza.', descEn:'Logs and organizes expenses by month: you write a sentence and AI categorizes it.', dominio:'sistema de gastos', img:'img/gastos.jpg', imgMobile:'img/gastos-m.jpg', tags:['App','IA','Registro mensual'], tagsEn:['App','AI','Monthly log'], sistema:true },
+      { nombre:'Prode Pincha', rubro:'Deportes', rubroEn:'Sports', desc:'Sistema de pronósticos con usuarios, tabla de posiciones y panel para administrar las fechas.', descEn:'Predictions system with users, a standings table and a panel to manage match days.', dominio:'prode pincha', img:'img/prode.jpg', imgMobile:'img/prode-m.jpg', tags:['App','Login','Ranking'], tagsEn:['App','Login','Ranking'], sistema:true },
     ];
 
+    let lang = 'es';
     let vista = window.innerWidth < 768 ? 'mobile' : 'pc';
+    const T = { es:{live:'En producción', visit:'Ver sitio', own:'Proyecto propio'}, en:{live:'Live', visit:'Visit site', own:'Our own project'} };
+
     proyectos.forEach(p=>[p.img,p.imgMobile].forEach(u=>{ if(u){ const im=new Image(); im.src=u; } }));
 
     const visorPC = p => `
-        <div class="flex items-center gap-1.5 px-4 h-9 border-b border-slate-100 bg-slate-50/80">
+        <div class="flex items-center gap-1.5 px-4 h-9 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/70">
           <span class="w-2.5 h-2.5 rounded-full bg-red-400/60"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-amber-400/60"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/60"></span>
-          <span class="ml-2 text-[10px] text-slate-400 truncate">${p.dominio}</span>
+          <span class="ml-2 text-[10px] text-slate-400 dark:text-slate-500 truncate">${p.dominio}</span>
         </div>
-        <div class="aspect-[16/9] overflow-hidden bg-slate-100">
+        <div class="aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-800">
           <img src="${p.img}" alt="Vista previa de ${p.nombre}" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300">
         </div>`;
 
     const visorMobile = p => `
-        <div class="flex justify-center py-6 bg-gradient-to-b from-slate-50 to-slate-100 border-b border-slate-100">
-          <div class="w-[150px] rounded-[1.5rem] border-[5px] border-slate-800 bg-slate-800 shadow-lg overflow-hidden">
+        <div class="flex justify-center py-6 bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 border-b border-slate-100 dark:border-slate-800">
+          <div class="w-[150px] rounded-[1.5rem] border-[5px] border-slate-800 dark:border-slate-700 bg-slate-800 dark:bg-slate-700 shadow-lg overflow-hidden">
             ${p.imgMobile
               ? `<img src="${p.imgMobile}" alt="Vista previa en celular de ${p.nombre}" class="w-full block">`
-              : `<div class="w-full bg-slate-100 flex items-center justify-center text-slate-400 text-[11px] text-center px-3 py-20 leading-snug">Captura del celular en camino</div>`}
+              : `<div class="w-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 text-[11px] text-center px-3 py-20 leading-snug">...</div>`}
           </div>
         </div>`;
 
     const tarjeta = p => {
       const url = p.url;
+      const L = lang==='en';
+      const rubro = L ? p.rubroEn : p.rubro;
+      const desc = L ? p.descEn : p.desc;
+      const tags = L ? p.tagsEn : p.tags;
       return `
-      <${url ? `a href="${url}" target="_blank" rel="noopener"` : 'div'} class="bento group block rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+      <${url ? `a href="${url}" target="_blank" rel="noopener"` : 'div'} class="bento group block rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
         ${vista === 'mobile' ? visorMobile(p) : visorPC(p)}
         <div class="p-5">
           <div class="flex items-center gap-2 mb-3">
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">${p.rubro}</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">${rubro}</span>
           </div>
-          <h3 class="text-slate-900 font-bold text-base mb-2 group-hover:text-brand-600 transition-colors">${p.nombre}</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-4">${p.desc}</p>
+          <h3 class="text-slate-900 dark:text-white font-bold text-base mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">${p.nombre}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${desc}</p>
           <div class="flex flex-wrap gap-1.5">
-            ${p.tags.map(t => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${t}</span>`).join('')}
+            ${tags.map(t => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${t}</span>`).join('')}
           </div>
         </div>
-        <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+        <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
           ${url
-            ? `<span class="text-[11px] text-slate-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> En producción</span>
-               <span class="text-[11px] text-brand-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">Ver sitio <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>`
-            : `<span class="text-[11px] text-slate-400">Proyecto propio</span>`}
+            ? `<span class="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${T[lang].live}</span>
+               <span class="text-[11px] text-brand-600 dark:text-brand-300 font-medium opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">${T[lang].visit} <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>`
+            : `<span class="text-[11px] text-slate-400 dark:text-slate-500">${T[lang].own}</span>`}
         </div>
       </${url ? 'a' : 'div'}>`;
     };
@@ -388,8 +611,10 @@
       document.getElementById('proyectos-grid').innerHTML = proyectos.filter(p=>!p.sistema).map(tarjeta).join('');
       document.getElementById('sistemas-grid').innerHTML = proyectos.filter(p=>p.sistema).map(tarjeta).join('');
       const base = 'vista-btn px-5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 ';
-      document.getElementById('btn-pc').className = base + (vista==='pc' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500');
-      document.getElementById('btn-mobile').className = base + (vista==='mobile' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500');
+      const active = 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+      const idle = 'text-slate-500 dark:text-slate-400';
+      document.getElementById('btn-pc').className = base + (vista==='pc' ? active : idle);
+      document.getElementById('btn-mobile').className = base + (vista==='mobile' ? active : idle);
       lucide.createIcons();
     }
     function setVista(v){
@@ -399,32 +624,42 @@
       grids.forEach(g=>g.style.opacity='0');
       setTimeout(()=>{ render(); grids.forEach(g=>g.style.opacity='1'); }, 180);
     }
-    render();
 
     function toggleMenu(){ document.getElementById('menu-panel').classList.toggle('hidden'); }
     function closeMenu(){ document.getElementById('menu-panel').classList.add('hidden'); }
-    function enviar(e){
-      e.preventDefault();
-      const nombre = document.getElementById('f-nombre').value;
-      const negocio = document.getElementById('f-negocio').value;
-      const contacto = document.getElementById('f-contacto').value;
-      const mensaje = document.getElementById('f-mensaje').value;
-      const cuerpo = `Nombre: ${nombre}%0D%0ANegocio: ${negocio}%0D%0AContacto: ${contacto}%0D%0A%0D%0A${mensaje}`;
-      window.location.href = `mailto:contacto@hechodigital.com?subject=Consulta de ${encodeURIComponent(nombre)}&body=${cuerpo}`;
-      return false;
+
+    // ===== Tema =====
+    function updateLangUI(){
+      const es=document.getElementById('lang-es'), en=document.getElementById('lang-en');
+      const on='bg-brand-600 text-white', off='text-slate-500 dark:text-slate-400';
+      es.className='px-2 py-1 transition-colors '+(lang==='es'?on:off);
+      en.className='px-2 py-1 transition-colors '+(lang==='en'?on:off);
+    }
+    function toggleTheme(){
+      const root=document.documentElement;
+      root.classList.add('theming');
+      root.classList.toggle('dark');
+      try{ localStorage.setItem('hd-theme', root.classList.contains('dark')?'dark':'light'); }catch(e){}
+      setTimeout(()=>root.classList.remove('theming'), 520);
     }
 
-    lucide.createIcons();
-    (function(){
-      const h=document.getElementById('hero-title'); if(!h) return;
+    // ===== Idioma =====
+    function setHeroTitle(){
+      const h=document.getElementById('hero-title');
+      h.innerHTML = lang==='en'
+        ? 'The <span class="grad-text">digital leap</span><br>your business needs'
+        : 'El <span class="grad-text">salto digital</span><br>que tu negocio necesita';
+      splitTitle(h);
+    }
+    function splitTitle(h){
       const frag=document.createDocumentFragment(); let i=0;
-      const wrap=(txt,target)=>{ for(const ch of txt){ const sp=document.createElement('span'); sp.className='jl'; sp.textContent=ch; sp.style.transitionDelay=(i*50)+'ms'; i++; target.appendChild(sp);} };
+      const wrap=(txt,target)=>{ for(const ch of txt){ const sp=document.createElement('span'); sp.className='jl'; sp.textContent=ch; sp.style.transitionDelay=(i*45)+'ms'; i++; target.appendChild(sp);} };
       [...h.childNodes].forEach(node=>{
         if(node.nodeType===3){
           let t=node.textContent.replace(/\s+/g,' ');
           const prev=node.previousSibling, next=node.nextSibling;
-          if(!prev || prev.tagName==='BR') t=t.trimStart();
-          if(!next || next.tagName==='BR') t=t.trimEnd();
+          if(!prev || (prev.tagName==='BR')) t=t.trimStart();
+          if(!next || (next.tagName==='BR')) t=t.trimEnd();
           wrap(t, frag);
         }
         else if(node.tagName==='BR'){ frag.appendChild(node.cloneNode()); }
@@ -433,14 +668,57 @@
       });
       h.innerHTML=''; h.appendChild(frag);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{ h.querySelectorAll('.jl').forEach(el=>el.classList.add('in')); }));
-    })();
+    }
+    function applyLang(){
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k=el.dataset.i18n;
+        el.textContent = lang==='es' ? el._es : (EN[k] ?? el._es);
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+        const k=el.dataset.i18nPh;
+        el.placeholder = lang==='es' ? el._esph : (EN[k] ?? el._esph);
+      });
+      setHeroTitle();
+      render();
+      updateLangUI();
+    }
+    function setLang(l){
+      if(l===lang) return;
+      lang=l;
+      try{ localStorage.setItem('hd-lang', l); }catch(e){}
+      applyLang();
+    }
+
+    // ===== Init =====
+    // cachear textos ES originales
+    document.querySelectorAll('[data-i18n]').forEach(el=>el._es=el.textContent);
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>el._esph=el.placeholder);
+    try{ const sl=localStorage.getItem('hd-lang'); if(sl==='en'||sl==='es') lang=sl; }catch(e){}
+    document.documentElement.lang = lang;
+
+    function enviar(e){
+      e.preventDefault();
+      const nombre = document.getElementById('f-nombre').value;
+      const negocio = document.getElementById('f-negocio').value;
+      const contacto = document.getElementById('f-contacto').value;
+      const mensaje = document.getElementById('f-mensaje').value;
+      const cuerpo = `Nombre: ${nombre}%0D%0ANegocio: ${negocio}%0D%0AContacto: ${contacto}%0D%0A%0D%0A${mensaje}`;
+      window.location.href = `mailto:contacto@dosbyte.com?subject=Consulta de ${encodeURIComponent(nombre)}&body=${cuerpo}`;
+      return false;
+    }
+
+    render();
+    if(lang==='en'){ applyLang(); } else { setHeroTitle(); updateLangUI(); }
+    lucide.createIcons();
+
     document.querySelectorAll('[data-stagger]').forEach(g=>{
       [...g.children].forEach((c,i)=>{ if(c.classList.contains('reveal')) c.style.setProperty('--d',(i*90)+'ms'); });
     });
     const obs = new IntersectionObserver((entries)=>{
       entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target);} });
     },{threshold:0.15});
-    document.querySelectorAll('.reveal, .step, .fade-in').forEach(el=>obs.observe(el));
+    document.querySelectorAll('.reveal, .step').forEach(el=>obs.observe(el));
     requestAnimationFrame(()=>{ document.querySelectorAll('[data-hero] .reveal').forEach(el=>el.classList.add('visible')); });
   </script>
 </body>
