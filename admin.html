@@ -125,6 +125,16 @@ function loadData(){
   .then(function(data){
     if(!data)return;
     hide('el-loading');
+    if(data.error){
+      var er=document.getElementById('el-error');
+      er.textContent='Error: '+data.error;
+      show('el-error');return;
+    }
+    if(!Array.isArray(data)){
+      var er=document.getElementById('el-error');
+      er.textContent='Respuesta inesperada del servidor.';
+      show('el-error');return;
+    }
     allData=data;
     renderList();
   })
