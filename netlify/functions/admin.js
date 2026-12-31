@@ -1,4 +1,5 @@
 const API = "https://api.netlify.com/api/v1";
+const { getStore } = require("@netlify/blobs");
 
 let _formIds = null;
 
@@ -32,23 +33,36 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
-  const TOKEN = process.env.NETLIFY_API_TOKEN;
-  const PASSWORD = process.env.ADMIN_PASSWORD;
   const SITE_ID = process.env.SITE_ID;
-
-  if (!TOKEN || !PASSWORD || !SITE_ID) {
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ error: "Faltan variables de entorno (NETLIFY_API_TOKEN, ADMIN_PASSWORD, SITE_ID)" }),
-    };
-  }
 
   let params;
   try {
     params = JSON.parse(event.body || "{}");
   } catch {
     return { statusCode: 400, headers, body: JSON.stringify({ error: "JSON inválido" }) };
+  }
+
+  /* ---- GET DOLAR (público, sin auth ni env vars) ---- */
+  if (params.action === "get-dolar") {
+    try {
+      const store = getStore("config");
+      const val = await store.get("dolar-rate", { type: "text" });
+      const rate = val ? parseFloat(val) : null;
+      return { statusCode: 200, headers, body: JSON.stringify({ rate }) };
+    } catch {
+      return { statusCode: 200, headers, body: JSON.stringify({ rate: null }) };
+    }
+  }
+
+  const TOKEN = process.env.NETLIFY_API_TOKEN;
+  const PASSWORD = process.env.ADMIN_PASSWORD;
+
+  if (!TOKEN || !PASSWORD) {
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({ error: "Faltan variables de entorno (NETLIFY_API_TOKEN, ADMIN_PASSWORD)" }),
+    };
   }
 
   if (params.pw !== PASSWORD) {
@@ -148,6 +162,17 @@ exports.handler = async (event) => {
       }
 
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+    }
+
+    /* ---- SET DOLAR (requiere auth) ---- */
+    if (params.action === "set-dolar") {
+      const rate = parseFloat(params.rate);
+      if (!rate || rate <= 0) {
+        return { statusCode: 400, headers, body: JSON.stringify({ error: "Valor de dólar inválido" }) };
+      }
+      const store = getStore("config");
+      await store.set("dolar-rate", String(rate));
+      return { statusCode: 200, headers, body: JSON.stringify({ ok: true, rate }) };
     }
 
     return { statusCode: 400, headers, body: JSON.stringify({ error: "Acción desconocida" }) };
