@@ -45,7 +45,7 @@ exports.handler = async (event) => {
   /* ---- GET DOLAR (público, sin auth ni env vars) ---- */
   if (params.action === "get-dolar") {
     try {
-      const store = getStore("config");
+      const store = getStore({ name: "config", siteID: SITE_ID, token: process.env.NETLIFY_API_TOKEN || "" });
       const val = await store.get("dolar-rate", { type: "text" });
       const rate = val ? parseFloat(val) : null;
       return { statusCode: 200, headers, body: JSON.stringify({ rate }) };
@@ -170,7 +170,7 @@ exports.handler = async (event) => {
       if (!rate || rate <= 0) {
         return { statusCode: 400, headers, body: JSON.stringify({ error: "Valor de dólar inválido" }) };
       }
-      const store = getStore("config");
+      const store = getStore({ name: "config", siteID: SITE_ID, token: TOKEN });
       await store.set("dolar-rate", String(rate));
       return { statusCode: 200, headers, body: JSON.stringify({ ok: true, rate }) };
     }
