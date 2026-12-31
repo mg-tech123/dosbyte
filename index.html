@@ -400,7 +400,7 @@ radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),#000 var(--r)) righ
       <div class="max-w-xl mb-12 reveal">
         <p class="text-brand-600 dark:text-brand-400 font-semibold text-sm mb-2" data-i18n="price.eyebrow">Precios</p>
         <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3" data-i18n="price.title">Transparentes desde el primer día</h2>
-        <p class="text-slate-500 dark:text-slate-400" data-i18n="price.sub">Precios orientativos en dólares, sin impuestos. Cada proyecto se cotiza a medida, pero así arrancamos la charla.</p>
+        <p class="text-slate-500 dark:text-slate-400" data-i18n="price.sub">Precios orientativos en dólares, sin impuestos. Cada proyecto se cotiza a medida.</p>
         <!-- Switcher USD / ARS -->
         <div class="flex items-center gap-3 mt-4">
           <span id="cur-label-usd" class="text-sm font-semibold text-slate-900 dark:text-white transition-colors">USD</span>
@@ -612,7 +612,7 @@ radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),#000 var(--r)) righ
       'proc.3.t':'We build it to measure','proc.3.d':'We build it, test it and teach you to use it so you run it yourself.',
       'work.eyebrow':'Work','work.title':'Our work','work.sub':'Real projects we designed, developed and that are running today.',
       'work.pc':'Computer','work.mobile':'Phone','work.sites':'Websites','work.systems':'Systems and apps',
-      'price.eyebrow':'Pricing','price.title':'Transparent from day one','price.sub':'Guide prices in dollars, before tax. Every project is quoted to measure, but this is how we start the conversation.',
+      'price.eyebrow':'Pricing','price.title':'Transparent from day one','price.sub':'Guide prices in dollars, before tax. Every project is quoted to measure.',
       'price.once':'one-time payment','price.from':'depending on the project','price.3.price':'Custom quote','price.popular':'Recommended','price.cta':'Get in touch',
       'price.1.name':'Basic website','price.1.b1':'Custom design for your business','price.1.b2':'Looks great on phone and desktop','price.1.b3':'WhatsApp button and contact form','price.1.b4':'Domain and email included','price.1.b5':'We publish it, ready for people to find you','price.1.maint':'Maintenance: 7 USD/mo or 60 USD/yr',
       'price.2.name':'Website + admin panel','price.2.b1':'Everything in the basic website','price.2.b2':'A panel to edit text, photos and prices','price.2.b3':'You manage it without depending on anyone','price.2.b4':'Domain and email included','price.2.b5':'We teach you how to use it','price.2.maint':'Maintenance: 10 USD/mo or 100 USD/yr',
@@ -717,8 +717,16 @@ radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),#000 var(--r)) righ
     document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
     function toggleFaq(btn){ btn.closest('.faq-item').classList.toggle('open'); }
     function prefillContacto(serv){
-      var es={web:'¡Hola! Vendo por redes y quiero una web para mostrar lo que hago. ¿Cómo arrancamos?',sistema:'¡Hola! Manejo todo en planillas y quiero ordenarlo en un sistema. ¿Cómo arrancamos?',bot:'¡Hola! Quiero automatizar las respuestas a mis clientes. ¿Cómo arrancamos?',soporte:'¡Hola! Ya tengo una web o sistema y necesito que lo pongan al día. ¿Cómo arrancamos?','plan-base':'Hola, me interesa el plan Web base (USD 290)','plan-panel':'Hola, me interesa el plan Web + panel de administración (USD 480)','plan-custom':'Hola, quiero consultar por un desarrollo a medida'};
-      var en={web:'Hi! I sell on social media and want a website to show what I do. How do we start?',sistema:'Hi! I handle everything in spreadsheets and want to organize it into a system. How do we start?',bot:'Hi! I want to automate replies to my clients. How do we start?',soporte:'Hi! I already have a website or system and need it brought up to date. How do we start?','plan-base':'Hi, I\'m interested in the Web base plan (USD 290)','plan-panel':'Hi, I\'m interested in the Web + admin panel plan (USD 480)','plan-custom':'Hi, I\'d like to ask about a custom development'};
+      var planPrices={'plan-base':290,'plan-panel':480};
+      function planMsg(name,usd,l){
+        if(curMode==='ars'&&dolarRate&&dolarRate>0){
+          var ars=formatARS(usd*dolarRate);
+          return l==='en'?'Hi, I\'m interested in the '+name+' plan (~'+ars+')':'Hola, me interesa el plan '+name+' (~'+ars+')';
+        }
+        return l==='en'?'Hi, I\'m interested in the '+name+' plan (USD '+usd+')':'Hola, me interesa el plan '+name+' (USD '+usd+')';
+      }
+      var es={web:'¡Hola! Vendo por redes y quiero una web para mostrar lo que hago. ¿Cómo arrancamos?',sistema:'¡Hola! Manejo todo en planillas y quiero ordenarlo en un sistema. ¿Cómo arrancamos?',bot:'¡Hola! Quiero automatizar las respuestas a mis clientes. ¿Cómo arrancamos?',soporte:'¡Hola! Ya tengo una web o sistema y necesito que lo pongan al día. ¿Cómo arrancamos?','plan-base':planMsg('Web base',290,'es'),'plan-panel':planMsg('Web + panel de administración',480,'es'),'plan-custom':'Hola, quiero consultar por un desarrollo a medida'};
+      var en={web:'Hi! I sell on social media and want a website to show what I do. How do we start?',sistema:'Hi! I handle everything in spreadsheets and want to organize it into a system. How do we start?',bot:'Hi! I want to automate replies to my clients. How do we start?',soporte:'Hi! I already have a website or system and need it brought up to date. How do we start?','plan-base':planMsg('Web base',290,'en'),'plan-panel':planMsg('Web + admin panel',480,'en'),'plan-custom':'Hi, I\'d like to ask about a custom development'};
       var t=((lang==='en')?en:es)[serv]||'';
       var m=document.getElementById('f-mensaje'); if(m) m.value=t;
       var c=document.getElementById('contacto'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'});
